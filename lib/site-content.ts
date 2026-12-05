@@ -705,9 +705,19 @@ export const desktopRecapActiveStage = 3
 
 export const desktopSetupDemo = {
   film: "The Last Harbor",
+  readyLabel: "✓ အဆင်သင့်",
   filmMeta: "1:52:10 · 1080p · Chinese",
+  changeFilmLabel: "ရုပ်ရှင် ပြောင်းရန်",
   sampleLabel: "Shoon နဲ့ ၁၀ စက္ကန့် နားထောင်ရန်",
+  previewNote: "Setting ပြောင်းတိုင်း preview ချက်ချင်း ပြောင်းပါတယ်။",
+  languageLabel: "Narration ဘာသာ",
+  languages: ["မြန်မာ", "English"],
+  voiceLabel: "အသံ · Play နှိပ်ပြီး နားထောင်ပါ",
+  lengthLabel: "Recap အရှည်",
+  lengths: ["တို", "အလယ်အလတ်", "ရှည်"],
+  activeLength: 1,
   estimate: "ဒီစက်ပေါ်မှာ ၂၅ မိနစ်ခန့်",
+  rememberNote: "Setting တွေကို နောက်တစ်ခါအတွက် မှတ်ထားပါတယ်",
   action: "Recap လုပ်မယ်",
 } as const
 
@@ -715,8 +725,12 @@ export type DesktopBatchStatus = "done" | "failed" | "running" | "waiting"
 
 export const desktopBatchDemo = {
   title: "Red Lantern",
+  current: "Episode 03",
+  meta: "မြန်မာ · Shoon",
   summary: "Video ၃ / ၆ · ၁ ပြီး · ၁ ကျော်ခဲ့",
   timeLeft: "အားလုံး ကျန်ချိန် ၂၈ မိနစ်ခန့်",
+  step: "အသံသွင်းနေပါတယ်",
+  videoTimeLeft: "ဒီ video ကျန်ချိန် ၄ မိနစ်ခန့်",
   cancelLabel: "အားလုံး ရပ်ရန်",
   episodes: [
     { name: "Episode 01", status: "done", still: desktopStills.redLantern[0] },
@@ -906,6 +920,8 @@ export const activeLicenseClosingCopy = licenseClosingCopy[activeLicenseTier]
 
 export const desktopRunningDemo = {
   film: "The Last Harbor",
+  meta: "မြန်မာ · Shoon",
+  cancelLabel: "ရပ်ရန်",
   step: "အသံသွင်းနေပါတယ်",
   timeLeft: "ကျန်ချိန် ၆ မိနစ်ခန့်",
   dialogue: "We leave at dawn. Don't look back.",
@@ -923,6 +939,23 @@ export const desktopRunningDemo = {
       state: "editable",
     },
   ],
+} as const
+
+export const desktopRunningPanels = {
+  source: {
+    title: "ရုပ်ရှင်ထဲက စကား",
+    meta: "Chinese",
+    lines: [
+      { time: "00:01:12", text: "我们天亮就走。" },
+      { time: "00:01:16", text: "别回头。" },
+      { time: "00:01:25", text: "船几点开？" },
+    ],
+  },
+  narration: {
+    title: "ရေးပြီးသား Narration",
+    meta: "၁၃ ကြောင်း",
+    times: ["00:00", "00:14", "00:31"],
+  },
 } as const
 
 export const narrationStateLabels = {
