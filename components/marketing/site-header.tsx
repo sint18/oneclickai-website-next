@@ -5,14 +5,14 @@ import { GaClickLink } from "@/components/marketing/ga-click-link"
 import { MobileNavigation } from "@/components/marketing/mobile-navigation"
 import { ActionLink } from "@/components/marketing/marketing-ui"
 import {
-  getPlanCtaHref,
+  getLicenseCtaHref,
+  licenseCtaLabel,
   navigation,
-  planCtaLabels,
   siteConfig,
 } from "@/lib/site-content"
 
 export function SiteHeader() {
-  const planHref = getPlanCtaHref()
+  const licenseHref = getLicenseCtaHref()
 
   return (
     <header className="site-header">
@@ -57,12 +57,12 @@ export function SiteHeader() {
             App ဝင်ရန်
           </GaClickLink>
           <ActionLink
-            analyticsLocation="header_vvip"
-            external={planHref.startsWith("http")}
-            href={planHref}
+            analyticsLocation="header_license"
+            external={licenseHref.startsWith("http")}
+            href={licenseHref}
             variant="primary"
           >
-            {planCtaLabels.vvip}
+            {licenseCtaLabel}
           </ActionLink>
         </div>
         <MobileNavigation />

@@ -18,67 +18,79 @@ export const toolAvailability = z
   .record(toolSlugSchema, toolAvailabilitySchema)
   .parse({
     "movie-recap": "available",
-    "thumbnail-generator": "available",
-    "video-splitter": "available",
+    "thumbnail-generator": "coming-soon",
+    "video-splitter": "coming-soon",
     "knowledge-video": "coming-soon",
     "voice-library": "available",
   })
-export const knowledgeVideoNotice =
-  toolAvailability["knowledge-video"] === "coming-soon"
-    ? "Knowledge Video — မကြာမီ။ လက်ရှိအသုံးပြုနိုင်တဲ့ feature မဟုတ်သေးပါ။"
-    : "Knowledge Video ကို VVIP plan မှာ အသုံးပြုနိုင်ပါတယ်။"
+
+export const knowledgeVideoNotice = "Knowledge Video — Desktop App မှာ မကြာမီ။"
 
 export const removedToolsNotice =
   "Hook Maker, Football Content Maker, One Click Shorts နဲ့ Dhamma Content ကို website မှာ ရရှိနိုင်တဲ့ tool အဖြစ် မထုတ်တော့ပါ။"
 
-export const planCreditAllocation = z
-  .object({
-    VIP: z.number().int().positive(),
-    VVIP: z.number().int().positive(),
-  })
-  .parse({ VIP: 90, VVIP: 240 })
+export const licenseTierSchema = z.enum(["founding", "regular"])
+export type LicenseTier = z.infer<typeof licenseTierSchema>
 
-export const planTwoMinVideoEstimate = z
-  .object({
-    VIP: z.number().int().positive(),
-    VVIP: z.number().int().positive(),
-  })
-  .parse({ VIP: 15, VVIP: 40 })
+const licenseOfferSchema = z.object({
+  tier: licenseTierSchema,
+  name: z.string().min(1),
+  price: z.string().min(1),
+  priceValue: z.number().int().positive(),
+  terms: z.string().min(1),
+})
 
-const planTermSchema = z
-  .object({
-    monthlyPrice: z.string().min(1),
-    monthlyCredits: z.number().int().positive(),
-    termMonths: z.literal(3),
-    termPrice: z.string().min(1),
-    termCredits: z.number().int().positive(),
-    savings: z.string().min(1),
-  })
-  .refine((term) => term.termCredits === term.monthlyCredits * term.termMonths)
+export type LicenseOffer = z.infer<typeof licenseOfferSchema>
 
-export const planOffers = z
-  .object({
-    VIP: planTermSchema,
-    VVIP: planTermSchema,
-  })
+export const licenseOffers = z
+  .record(licenseTierSchema, licenseOfferSchema)
   .parse({
-    VIP: {
-      monthlyPrice: "35,000",
-      monthlyCredits: planCreditAllocation.VIP,
-      termMonths: 3,
-      termPrice: "99,000",
-      termCredits: planCreditAllocation.VIP * 3,
-      savings: "6,000",
+    founding: {
+      tier: "founding",
+      name: "Founding License",
+      price: "250,000",
+      priceValue: 250000,
+      terms: "Pre-order · ပထမဆုံး creator ၂၀ ယောက် · Release date မတိုင်ခင်အထိ",
     },
-    VVIP: {
-      monthlyPrice: "59,000",
-      monthlyCredits: planCreditAllocation.VVIP,
-      termMonths: 3,
-      termPrice: "165,000",
-      termCredits: planCreditAllocation.VVIP * 3,
-      savings: "12,000",
+    regular: {
+      tier: "regular",
+      name: "Regular License",
+      price: "300,000",
+      priceValue: 300000,
+      terms: "Release date ကစပြီး",
     },
   })
+
+export const activeLicenseTier: LicenseTier = "founding"
+
+export const activeLicenseOffer = licenseOffers[activeLicenseTier]
+
+export const foundingSeatLimit = 20
+
+export const foundingSeatsTaken = 4
+
+export const desktopReleaseAt: string | null = "2026-12-12T00:00:00Z"
+
+export const desktopReleaseLabel = "12 Dec 2026"
+
+export const preOrderDeliveryNote =
+  activeLicenseTier === "founding"
+    ? ` Pre-order ဝယ်ထားရင် key နဲ့ installer ကို release date (${desktopReleaseLabel}) မှာ account ထဲ ရပါမယ်။`
+    : ""
+
+export const licenseMachineLimit = 2
+
+export const licenseIncludes = [
+  "Lifetime license — ဝယ်ထားတဲ့ major version ရဲ့ update အားလုံး အခမဲ့",
+  "နောက် major version ကို လျှော့ဈေးနဲ့ upgrade လုပ်နိုင်ပါတယ်",
+  `စက် ${licenseMachineLimit} လုံးအထိ · App ထဲ ဒါမှမဟုတ် web account ကနေ စက်ပြောင်းနိုင်ပါတယ်`,
+  "Credit မလို · Recap အရေအတွက် ကန့်သတ်ချက် မရှိ",
+  "မကြာမီ: အသံ ၅၀ ခန့် — license ထဲမှာ အခမဲ့ပါဝင်ပါမယ်",
+]
+
+export const licenseCtaLabel = `${activeLicenseOffer.name} ယူရန်`
+
+export const desktopPlatformsNote = `macOS နဲ့ Windows · တစ်ခါဝယ်ရုံ · စက် ${licenseMachineLimit} လုံးအထိ`
 
 export const guideSlugSchema = z.enum(["getting-started", "choose-a-source"])
 
@@ -142,32 +154,6 @@ export type ExampleItem = {
   imageSrc: string | null
 }
 
-export type PricingPlan = {
-  name: "VIP" | "VVIP"
-  price: string
-  description: string
-  badge?: string
-  valueSummary?: string
-  features: string[]
-}
-
-export type PlanComparisonValueKind =
-  "included" | "excluded" | "upcoming" | "text"
-
-export type PlanComparisonValue = {
-  kind: PlanComparisonValueKind
-  label: string
-}
-
-export type PlanComparisonGroup = {
-  heading?: string
-  rows: {
-    feature: string
-    vip: PlanComparisonValue
-    vvip: PlanComparisonValue
-  }[]
-}
-
 export type FAQItem = {
   question: string
   answer: string
@@ -188,7 +174,8 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
 export const siteConfig = {
   name: "One Click AI",
   company: "AI Code Lab",
-  description: "Creator တွေအတွက် တစ်ခုတည်းသော AI-assisted content tool suite.",
+  description:
+    "Mac နဲ့ Windows အတွက် မြန်မာအသံ Movie Recap app။ Credit မကုန်၊ လစဉ်ကြေး မရှိ။",
   siteUrl,
   appUrl: "https://app.oneclickai.studio",
   support: {
@@ -206,6 +193,7 @@ export const siteConfig = {
 
 export const navigation = [
   { label: "Product", href: "/#product" },
+  { label: "Desktop App", href: "/desktop" },
   { label: "Tools", href: "/tools" },
   { label: "Guide", href: "/guide" },
   { label: "Pricing", href: "/pricing" },
@@ -219,32 +207,59 @@ export const tools: Tool[] = [
     name: "Movie Recap",
     label: "Movie Recap Generator",
     description:
-      "Source video တင်ပြီး Burmese narration, subtitle, SRT ပါတဲ့ recap ကို လွယ်လွယ်ထုတ်ပါ။",
-    access: "VIP and VVIP",
+      "ရုပ်ရှင်ဖိုင် ထည့်ပြီး မြန်မာ narration၊ အသံ၊ စာတန်းထိုးနဲ့ SRT ပါတဲ့ recap ကို ကိုယ့်စက်ပေါ်မှာ ထုတ်ပါ။",
+    access: "Desktop App",
     purpose:
-      "ဇာတ်လမ်း flow ရှင်းတဲ့ movie recap-style source ကို မြန်မာလိုပြန်ပြောတဲ့ recap video အဖြစ် ပြောင်းပါ။",
+      "ရုပ်ရှင်တစ်ကားကို မြန်မာ သို့မဟုတ် English narration နဲ့ ပြန်ပြောတဲ့ recap video အဖြစ် ကိုယ့် Mac သို့မဟုတ် Windows ပေါ်မှာ ပြောင်းပေးပါတယ်။",
     audience:
-      "Movie recap စလုပ်ချင်ပြီး source quality ကို သေချာဂရုစိုက်တဲ့ creator တွေအတွက်ပါ။",
+      "Movie recap ကို ပုံမှန်တင်ပြီး credit မကုန်ဘဲ ကားအများကြီး ထုတ်ချင်တဲ့ creator တွေအတွက်ပါ။",
     sourceGuidance: [
-      "Story flow ရှင်းတဲ့ movie recap-style video ဖြစ်ရပါမယ်။",
-      "Scene တွေက ဇာတ်လမ်းအတိုင်း ဆက်သွားတာ ပိုကောင်းပါတယ်။",
-      "Voiceover သို့မဟုတ် narration ပါရင် context ကို ပိုနားလည်လွယ်ပါတယ်။",
+      "ရုပ်ရှင်ဖိုင်ကို ဆွဲထည့်ပါ၊ ဒါမှမဟုတ် link ကို paste လုပ်ပါ။",
+      "ဘာသာမရွေးပါ။ တရုတ်နဲ့ အင်္ဂလိပ် ရုပ်ရှင်တွေကို အဓိကထားပါတယ်။",
+      "ကားအများကြီးကို batch အနေနဲ့ တစ်ခါတည်း ထည့်နိုင်ပါတယ်။",
     ],
     outputs: [
-      "Burmese voiceover / narration",
-      "Edited recap video",
-      "Timed Burmese subtitles",
-      "SRT export",
-      "VVIP မှာ styled Myanmar subtitle burn-in",
+      "မြန်မာ သို့မဟုတ် English narration",
+      "Narrator အသံ ၄ မျိုး: Shoon, Thazin, Ko Banyar, Htet Myat",
+      "Burn-in စာတန်းထိုးနဲ့ ကိုယ်ပိုင် subtitle style",
+      "Recap video နဲ့ SRT ဖိုင်ကို အလိုအလျောက် သိမ်းပေးပါတယ်",
     ],
     workflow: [
-      "Movie recap-style source ကို ရွေးပါ။",
-      "Movie Recap tool ထဲ တင်ပြီး voice, subtitle, timing ကို ရွေးပါ။",
-      "Generate လုပ်ပြီး output ကို ပြန်ကြည့်၊ အဆင်ပြေရင် download လုပ်ပါ။",
+      "ရုပ်ရှင်ဖိုင် ထည့်ပါ၊ ဒါမှမဟုတ် link paste လုပ်ပါ။",
+      "Voice, subtitle style နဲ့ မူရင်း logo/စာတန်း ဖုံးမယ့်နေရာကို ရွေးပြီး preview မှာ စစ်ပါ။",
+      "Recap ထုတ်ပြီး Movies/Videos ထဲက MP4 နဲ့ SRT ကို ယူပါ။",
     ],
     relatedGuideSlugs: ["getting-started", "choose-a-source"],
     icon: "film",
     accent: "teal",
+  },
+  {
+    slug: "voice-library",
+    availability: toolAvailability["voice-library"],
+    name: "Voice Cloning",
+    label: "Voice Cloning",
+    description:
+      "ကိုယ့်အသံကို clone လုပ်ပြီး Movie Recap narration မှာ သုံးပါ။",
+    access: "Desktop App",
+    purpose:
+      "ကိုယ့်အသံကို clone လုပ်ပြီး recap တွေမှာ ကိုယ့်အသံနဲ့ပဲ narration ထုတ်နိုင်အောင် ကူညီပါတယ်။",
+    audience:
+      "ကိုယ့် channel မှာ ကိုယ့်အသံကို အမှတ်အသားအဖြစ် သုံးချင်တဲ့ creator တွေအတွက်ပါ။",
+    sourceGuidance: [
+      "ကိုယ်ပိုင်အသံ သို့မဟုတ် သုံးခွင့်ရှိတဲ့ အသံကိုသာ clone လုပ်ပါ။",
+      "Publish မလုပ်ခင် voice output ကို နားထောင်စစ်ပါ။",
+    ],
+    outputs: [
+      "Recap တွေမှာ ရွေးသုံးနိုင်တဲ့ cloned voice profile",
+    ],
+    workflow: [
+      "Clone လုပ်မယ့် အသံကို ပြင်ဆင်ပါ။",
+      "Voice profile အသစ် ဖန်တီးပါ။",
+      "Recap setting ရဲ့ Voice tab မှာ ကိုယ့်အသံကို ရွေးပါ။",
+    ],
+    relatedGuideSlugs: ["getting-started"],
+    icon: "sparkles",
+    accent: "sand",
   },
   {
     slug: "thumbnail-generator",
@@ -252,28 +267,21 @@ export const tools: Tool[] = [
     name: "Thumbnail",
     label: "Thumbnail Generator",
     description:
-      "Video idea ကနေ horizontal သို့မဟုတ် vertical AI thumbnail တစ်ပုံ ဖန်တီးပါ။",
-    access: "VIP and VVIP",
+      "Video idea ကနေ horizontal သို့မဟုတ် vertical thumbnail ဖန်တီးမယ့် tool။ Desktop App မှာ မကြာမီ။",
+    access: "Desktop App",
     purpose:
-      "Short idea, subject, setting, action နဲ့ mood ကို ထည့်ပြီး video thumbnail visual တစ်ပုံ အမြန်ဖန်တီးပေးပါတယ်။",
+      "Video ရဲ့ subject, setting, action နဲ့ mood ကနေ thumbnail visual ဖန်တီးပေးမယ့် tool ဖြစ်ပါတယ်။",
     audience:
-      "Thumbnail ကို အစကနေ design မလုပ်ဘဲ video idea ကနေ visual တစ်ပုံ မြန်မြန်ရချင်တဲ့ creator တွေအတွက်ပါ။",
+      "Thumbnail ကို အစကနေ design မလုပ်ဘဲ video idea ကနေ visual မြန်မြန်ရချင်တဲ့ creator တွေအတွက်ပါ။",
     sourceGuidance: [
-      "စကားလုံး 6 လုံးအထိ headline ထည့်နိုင်ပါတယ်။",
-      "Video ရဲ့ subject, setting, action နဲ့ mood ကို ရှင်းရှင်းလင်းလင်းရေးပါ။",
-      "Standard video အတွက် horizontal၊ Shorts/mobile content အတွက် vertical format ကို ရွေးပါ။",
-      "Guaranteed clicks, views, engagement သို့မဟုတ် viral result ကို အာမခံမပေးပါ။",
+      "Desktop App ထဲ နောက်ပိုင်း လာပါမယ်။",
+      "Clicks, views သို့မဟုတ် viral result ကို အာမခံမပေးပါ။",
     ],
-    outputs: [
-      "AI-generated thumbnail 1 ပုံ",
-      "Horizontal or vertical format",
-      "User account ထဲ private storage",
-      "1 credit per thumbnail",
-    ],
+    outputs: ["Horizontal or vertical thumbnail"],
     workflow: [
       "Thumbnail လိုတဲ့ video idea ကို ပြင်ဆင်ပါ။",
-      "Headline, subject, setting, action, mood နဲ့ format ကို ရွေးပါ။",
-      "Generate လုပ်ပြီး thumbnail ကို review လုပ်ကာ လိုရင် ထပ် generate လုပ်ပါ။",
+      "Subject, setting, action, mood နဲ့ format ကို ရွေးပါ။",
+      "Thumbnail ကို review လုပ်ပြီး လိုရင် ထပ်ထုတ်ပါ။",
     ],
     relatedGuideSlugs: ["getting-started"],
     icon: "image",
@@ -285,28 +293,21 @@ export const tools: Tool[] = [
     name: "Video Splitter",
     label: "Video Splitter",
     description:
-      "ပြီးစီးထားတဲ့ video ကို shorter clips တွေအဖြစ် အခမဲ့ ခွဲထုတ်ပါ။",
-    access: "Free helper tool",
+      "ပြီးစီးထားတဲ့ video ကို shorter clips တွေအဖြစ် ခွဲမယ့် tool။ Desktop App မှာ မကြာမီ။",
+    access: "Desktop App",
     purpose:
-      "ပြီးစီးထားတဲ့ video ကို original picture, layout, sound နဲ့ subtitles မပြောင်းဘဲ clips တွေအဖြစ် ခွဲပေးပါတယ်။",
+      "ပြီးစီးထားတဲ့ video ကို original picture, layout, sound နဲ့ subtitles မပြောင်းဘဲ clips တွေအဖြစ် ခွဲပေးမယ့် tool ဖြစ်ပါတယ်။",
     audience:
-      "Long video တစ်ခုကို Shorts, social posts သို့မဟုတ် share လုပ်ရလွယ်တဲ့ clips တွေအဖြစ် ခွဲချင်တဲ့ creator တွေအတွက်ပါ။",
+      "Long video တစ်ခုကို Shorts, Reels သို့မဟုတ် social posts အတွက် clips ခွဲချင်တဲ့ creator တွေအတွက်ပါ။",
     sourceGuidance: [
+      "Desktop App ထဲ နောက်ပိုင်း လာပါမယ်။",
       "ပြီးစီးထားတဲ့ video file ကို အသုံးပြုပါ။",
-      "Preset length 30, 60 သို့မဟုတ် 90 seconds ကို ရွေးနိုင်ပါတယ်။",
-      "Custom length ကို 15 seconds ကနေ 10 minutes အထိ သတ်မှတ်နိုင်ပါတယ်။",
-      "Split မလုပ်ခင် estimated clip count ကို ပြန်စစ်ပါ။",
     ],
-    outputs: [
-      "Shorter clips up to 100 clips",
-      "Original picture, layout, sound နဲ့ subtitle မပြောင်းပါ",
-      "Credit မကုန်တဲ့ free helper output",
-      "Clip length က ရွေးထားတဲ့ length ထက် အနည်းငယ်ကွာနိုင်ပါတယ်",
-    ],
+    outputs: ["Shorter clips", "Original picture, layout, sound နဲ့ subtitle မပြောင်းပါ"],
     workflow: [
-      "ပြီးစီးထားတဲ့ video ကို တင်ပါ။",
-      "Preset သို့မဟုတ် custom clip length ကို ရွေးပါ။",
-      "Estimated clip count ကို စစ်ပြီး split လုပ်ပါ။",
+      "ပြီးစီးထားတဲ့ video ကို ထည့်ပါ။",
+      "Clip length ကို ရွေးပါ။",
+      "Clips တွေကို ခွဲထုတ်ပါ။",
     ],
     relatedGuideSlugs: ["getting-started"],
     icon: "scissors",
@@ -318,18 +319,17 @@ export const tools: Tool[] = [
     name: "Knowledge Video",
     label: "Knowledge Video",
     description: knowledgeVideoNotice,
-    access: "VVIP only",
+    access: "Desktop App",
     purpose:
-      "Knowledge-sharing video ဖန်တီးဖို့ စီစဉ်ထားတဲ့ VVIP workflow ဖြစ်ပါတယ်။ လက်ရှိ မရရှိသေးပါ။",
+      "Knowledge-sharing video ဖန်တီးဖို့ စီစဉ်ထားတဲ့ workflow ဖြစ်ပါတယ်။ လက်ရှိ မရရှိသေးပါ။",
     audience:
-      "Knowledge-style content ကို VVIP workflow ထဲကနေ ပြင်ဆင်ချင်တဲ့ creator တွေအတွက်ပါ။",
+      "Knowledge-style content ကို ပြင်ဆင်ချင်တဲ့ creator တွေအတွက်ပါ။",
     sourceGuidance: [
-      "VVIP only feature ဖြစ်ပါတယ်။",
       "Source rights နဲ့ အသုံးပြုခွင့်ကို ကိုယ်တိုင်စစ်ပါ။",
       "Source facts နဲ့ final output ကို publish မလုပ်ခင် ကိုယ်တိုင် review လုပ်ပါ။",
     ],
     outputs: [
-      "Knowledge-style video workflow output",
+      "Knowledge-style video output",
       "ဖန်တီးပြီးနောက် facts နဲ့ rights ကို ပြန်စစ်ရမယ့် output",
     ],
     workflow: [
@@ -341,202 +341,67 @@ export const tools: Tool[] = [
     icon: "sparkles",
     accent: "ink",
   },
-  {
-    slug: "voice-library",
-    availability: toolAvailability["voice-library"],
-    name: "Voice Cloning",
-    label: "Voice Cloning",
-    description:
-      "ကိုယ်ပိုင်အသံတွေ clone ပြီး content တွေမှာ ထည့်သွင်း အသုံးပြုပါ။",
-    access: "VVIP only",
-    purpose:
-      "ကိုယ်ပိုင်အသံကို clone လုပ်ပြီး One Click AI ရဲ့ supported workflows တွေမှာ အသုံးပြုနိုင်အောင် ကူညီပါတယ်။",
-    audience:
-      "VVIP plan နဲ့ ကိုယ်ပိုင်အသံကို content workflow ထဲမှာ အသုံးပြုချင်တဲ့ creator တွေအတွက်ပါ။",
-    sourceGuidance: [
-      "VVIP only supporting tool ဖြစ်ပါတယ်။",
-      "Cloned voice ကို supported workflows တွေမှာသာ အသုံးပြုပါ။",
-      "Voice output ကို publish မလုပ်ခင် နားထောင်စစ်ပါ။",
-    ],
-    outputs: [
-      "Cloned voice management",
-      "Supported workflows တွေမှာ အသုံးပြုနိုင်တဲ့ voice assets",
-    ],
-    workflow: [
-      "အသုံးပြုချင်တဲ့ voice asset ကို ပြင်ဆင်ပါ။",
-      "Voice Cloning ထဲမှာ cloned voice ကို manage လုပ်ပါ။",
-      "Supported workflow ထဲမှာ voice ကို ရွေးပြီး output ကို review လုပ်ပါ။",
-    ],
-    relatedGuideSlugs: ["getting-started"],
-    icon: "film",
-    accent: "sand",
-  },
 ]
 
-export const plans: PricingPlan[] = [
-  {
-    name: "VIP",
-    price: `${planOffers.VIP.monthlyPrice} MMK`,
-    description: "Movie Recap ကို အခုမှ စပြီး ပုံမှန်တင်ချင်တဲ့ creator အတွက်။",
-    badge: "အခုမှ စမယ့်သူတွေအတွက်",
-    features: [
-      `${planCreditAllocation.VIP} monthly credits`,
-      `approx. ${planTwoMinVideoEstimate.VIP} 2-min videos`,
-      "Normal processing",
-      "Voice, video and subtitle timing sync",
-      "SRT subtitle download",
-      "Thumbnail Generator",
-      "Free Video Splitter",
-    ],
-  },
-  {
-    name: "VVIP",
-    price: `${planOffers.VVIP.monthlyPrice} MMK`,
-    description:
-      "Movie Recap ကို seriously run မယ်၊ output ပိုများမယ်၊ VVIP-only tools လိုအပ်မယ်ဆိုရင်။",
-    badge: "အတန်ဆုံး",
-    valueSummary:
-      "24,000 MMK ပိုပေးပြီး credits ပိုရပြီး priority processing ကို ရယူပါ။",
-    features: [
-      `${planCreditAllocation.VVIP} monthly credits`,
-      `approx. ${planTwoMinVideoEstimate.VVIP} 2-min videos`,
-      "VIP မှာပါဝင်တဲ့ features အားလုံး + VVIP-only tools",
-      "Priority processing",
-      "Styled Myanmar subtitle burn-in",
-      "Voice Cloning",
-      toolAvailability["knowledge-video"] === "coming-soon"
-        ? "Knowledge Video — မကြာမီ"
-        : "Knowledge Video",
-      "New premium features priority access",
-    ],
-  },
-]
-
-const included: PlanComparisonValue = { kind: "included", label: "ပါဝင်ပါတယ်" }
-const excluded: PlanComparisonValue = { kind: "excluded", label: "မပါဝင်ပါ" }
-const upcoming: PlanComparisonValue = { kind: "upcoming", label: "မကြာမီ" }
-const free: PlanComparisonValue = { kind: "included", label: "အခမဲ့" }
-
-export const planComparisonGroups: PlanComparisonGroup[] = [
-  {
-    rows: [
-      {
-        feature: "Approx. 2-min videos per month",
-        vip: {
-          kind: "text",
-          label: String(planTwoMinVideoEstimate.VIP),
-        },
-        vvip: {
-          kind: "text",
-          label: String(planTwoMinVideoEstimate.VVIP),
-        },
-      },
-      {
-        feature: "Processing",
-        vip: { kind: "text", label: "Normal" },
-        vvip: { kind: "text", label: "Priority" },
-      },
-    ],
-  },
-  {
-    heading: "Features",
-    rows: [
-      {
-        feature: "Voice, video and subtitle timing sync",
-        vip: included,
-        vvip: included,
-      },
-      {
-        feature: "SRT subtitle download",
-        vip: included,
-        vvip: included,
-      },
-      {
-        feature: "Styled Myanmar subtitle burn-in",
-        vip: excluded,
-        vvip: included,
-      },
-      {
-        feature: "Thumbnail Generator",
-        vip: included,
-        vvip: included,
-      },
-      {
-        feature: "Video Splitter",
-        vip: free,
-        vvip: free,
-      },
-      {
-        feature: "Source Finder",
-        vip: excluded,
-        vvip: included,
-      },
-      {
-        feature: "Voice Cloning",
-        vip: excluded,
-        vvip: included,
-      },
-      {
-        feature: "New premium feature priority access",
-        vip: excluded,
-        vvip: included,
-      },
-      {
-        feature: "Knowledge Video",
-        vip: excluded,
-        vvip:
-          toolAvailability["knowledge-video"] === "coming-soon"
-            ? upcoming
-            : included,
-      },
-    ],
-  },
-]
+export const accountSafetyCopy = {
+  title: "ChatGPT နဲ့ Gemini အကောင့်တွေ မလိုပါ။ သင့်အကောင့်တွေကို လုံးဝမထိပါ။",
+  body: "Script ရေးတာကအစ အားလုံးကို App ထဲမှာတင် ကိုယ့်ကွန်ပျူတာထဲမှာပဲ အလုပ်လုပ်ပါတယ်။ သင့်ရဲ့ ChatGPT၊ Gemini ဒါမှမဟုတ် Google အကောင့်တွေကို Login ဝင်ခိုင်းတာ၊ ဝင်ရောက်ထိန်းချုပ်တာမျိုး လုံးဝမလုပ်ပါဘူး။ ဒါကြောင့် အကောင့်အပိတ်ခံရမှာ (Account Ban) စိတ်ပူစရာ မလိုပါဘူး။",
+  question: "ChatGPT ဒါမှမဟုတ် Gemini အကောင့် ရှိဖို့လိုလား။",
+} as const
 
 export const faqs: FAQItem[] = [
   {
-    question: "VVIP ဝယ်ပြီး ဘယ်လိုစတင်ရမလဲ?",
+    question: "Desktop App ဝယ်ပြီး ဘယ်လိုစတင်ရမလဲ?",
     answer:
-      "app.oneclickai.studio မှာ VVIP Plan ကို ဝယ်ယူပါ။ Payment နဲ့ account activation အတွက် အခက်အခဲရှိရင် Messenger သို့မဟုတ် Telegram support က ကူညီပေးပါမယ်။ Account ရပြီးရင် Movie Recap source တင်ကာ workflow ကို စတင်နိုင်ပါတယ်။",
+      `app.oneclickai.studio မှာ Gmail နဲ့ account ဖွင့်ပြီး Desktop License ကို KBZPay နဲ့ ဝယ်ပါ။ Support က approve လုပ်ပြီးရင် license key နဲ့ Mac/Windows installer ကို account ထဲမှာ ရပါမယ်။ App ကို install လုပ်ပြီး key ထည့်ရင် စသုံးနိုင်ပါပြီ။${preOrderDeliveryNote}`,
   },
   {
-    question: "One Click AI ဆိုတာဘာလဲ?",
+    question: "Web app plan နဲ့ ဘာကွာလဲ?",
     answer:
-      "One Click AI က source content ကနေ တန်းတင်လို့ရတဲ့ output ရအောင် ကူညီပြီး creator workflow ကို မြန်စေတဲ့ AI-assisted Myanmar creator tool suite ဖြစ်ပါတယ်။",
+      "Desktop App က Movie Recap ကို ကိုယ့်စက်ပေါ်မှာ run ပါတယ်။ Credit မကုန်၊ လစဉ်ကြေး မရှိ၊ ရုပ်ရှင်ကို upload မတင်ရပါ။ VIP နဲ့ VVIP plan အသစ်တွေကို မရောင်းတော့ပါ။ လက်ရှိ plan အကြောင်း မေးချင်ရင် Messenger သို့မဟုတ် Telegram support ကို ဆက်သွယ်ပါ။",
   },
   {
-    question: "ဘယ် content အမျိုးအစားတွေ လုပ်လို့ရလဲ?",
-    answer: `Movie Recap, Thumbnail Generator, Voice Cloning နဲ့ Video Splitter တွေကို plan အလိုက် သုံးနိုင်ပါတယ်။ ${knowledgeVideoNotice}`,
+    question: "\"Lifetime\" ဆိုတာ ဘာလဲ?",
+    answer:
+      "ဝယ်ထားတဲ့ major version တစ်ခုလုံးကို အမြဲသုံးနိုင်ပြီး အဲ့ဒီ version ရဲ့ update အားလုံး အခမဲ့ရပါတယ်။ နောက် major version ထွက်ရင် လျှော့ဈေးနဲ့ upgrade လုပ်နိုင်ပါတယ်။",
   },
   {
-    question: "Software install လုပ်ရလား?",
+    question: "Phone နဲ့ သုံးလို့ရလား?",
     answer:
-      "မလိုပါဘူး။ Web browser ကနေ သုံးနိုင်ပါတယ်။ Upload နဲ့ download အဆင်ပြေစေဖို့ Chrome သို့မဟုတ် Safari ကို အသုံးပြုပါ။",
+      "မရပါ။ Desktop App ကို Mac (Apple Silicon သို့မဟုတ် Intel) နဲ့ Windows 10/11 64-bit ကွန်ပျူတာမှာ install လုပ်ပြီး သုံးရပါတယ်။ Windows မှာ graphics memory 8 GB ရှိတဲ့ GPU လိုပါတယ်။",
+  },
+  {
+    question: accountSafetyCopy.question,
+    answer: accountSafetyCopy.body,
+  },
+  {
+    question: "အင်တာနက် လိုလား?",
+    answer:
+      "License activate လုပ်ချိန်၊ license စစ်ချိန်၊ app update နဲ့ ပထမဆုံး download အတွက် လိုပါတယ်။ Recap ထုတ်တာကတော့ ကိုယ့်စက်ပေါ်မှာပဲ run ပါတယ်။ Link ကနေ ရုပ်ရှင်ဆွဲရင်တော့ အင်တာနက် လိုပါတယ်။",
+  },
+  {
+    question: "စက်ဘယ်နှလုံး သုံးလို့ရလဲ?",
+    answer: `${licenseMachineLimit} လုံးအထိ။ စက်ပြောင်းချင်ရင် app ထဲ ဒါမှမဟုတ် web account ကနေ deactivate လုပ်ပြီး နေရာလွတ်ယူနိုင်ပါတယ်။`,
   },
   {
     question: "Burmese voice နဲ့ subtitle ပါလား?",
     answer:
-      "Supported tools တွေမှာ Burmese narration, Burmese subtitle နဲ့ SRT export ပါပါတယ်။ Output ကောင်းမကောင်းက source quality, အသံရှင်းလင်းမှု, source type နဲ့ mode ပေါ်မူတည်ပါတယ်။",
+      "ပါပါတယ်။ Narration ကို မြန်မာ သို့မဟုတ် English နဲ့ ထုတ်နိုင်ပြီး burn-in စာတန်းထိုးနဲ့ SRT file ပါပါတယ်။ ရုပ်ရှင်ဘာသာ မရွေးပါ။ တရုတ်နဲ့ အင်္ဂလိပ် ရုပ်ရှင်တွေကို အဓိကထားပါတယ်။",
   },
   {
-    question: "Phone နဲ့သုံးလို့ရလား?",
+    question: "Recap အရှည်ကို ရွေးလို့ရလား?",
     answer:
-      "ရပါတယ်။ Chrome သို့မဟုတ် Safari နဲ့သုံးပါ။ Facebook, Messenger, Telegram အတွင်းက in-app browser တွေက upload, download သို့မဟုတ် login အခက်အခဲ ဖြစ်စေနိုင်ပါတယ်။",
+      "မရသေးပါ။ Web app ရဲ့ Movie Recap နဲ့ တူတဲ့ အလိုအလျောက် cut ကို သုံးပါတယ်။",
+  },
+  {
+    question: "ငွေပြန်အမ်းလား?",
+    answer:
+      "License ကို ငွေပြန်မအမ်းပါ။ မဝယ်ခင် system requirements ကို စစ်ပါ။",
   },
   {
     question: "Copyright နဲ့ monetization ကို အာမခံလား?",
     answer:
-      "မအာမခံပါဘူး။ Source rights, content quality, originality, platform rules နဲ့ account performance ပေါ်မူတည်ပါတယ်။ One Click AI က video ထုတ်တဲ့အလုပ်ကို လွယ်ကူအောင်ကူညီပေးတာဖြစ်ပြီး platform approval, views, followers, income သို့မဟုတ် monetization ကို အာမခံမပေးပါ။",
-  },
-  {
-    question: "Generation error ဖြစ်ရင် credit ကုန်မလား?",
-    answer:
-      "System error အကျုံးဝင်ပြီး project မပြီးသွားတဲ့ case တွေမှာ product policy အတိုင်း credit ပြန်ထည့်ပေးနိုင်ပါတယ်။ User error, မသင့်တော်တဲ့ source သို့မဟုတ် အသုံးပြုပုံမှားတာတွေက အကျုံးမဝင်နိုင်ပါ။ အသေးစိတ်ကို Credit Rules မှာ ကြည့်ပါ။",
-  },
-  {
-    question: "VIP နဲ့ VVIP ဘယ်ဟာရွေးရမလဲ?",
-    answer:
-      "Movie Recap စလုပ်မယ်၊ normal processing အဆင်ပြေတယ်ဆို VIP က သင့်တော်ပါတယ်။ Priority processing, styled subtitle burn-in, Voice Cloning သို့မဟုတ် Knowledge Video လိုတာဆို VVIP ကို ရွေးပါ။",
+      "အာမမခံပါဘူး။ One Click AI Agent က auto edit လုပ်ပေးပြီး copyright လွတ်အောင် ကြိုးစားပြီး လုပ်ပေးပါတယ်။ ဒါပေမယ့် source rights, content quality, originality, platform rules နဲ့ account performance ပေါ်မူတည်ပါတယ်။ Platform approval, views, followers, income သို့မဟုတ် monetization ကို အာမမခံပါ။",
   },
 ]
 
@@ -603,51 +468,43 @@ export const guides: GuideArticle[] = [
   {
     slug: "getting-started",
     eyebrow: "Start here",
-    title: "One Click AI ကို စတင်သုံးမယ်ဆိုရင်",
+    title: "One Click AI Desktop ကို စတင်သုံးမယ်ဆိုရင်",
     description:
-      "Tool ရွေးတာကနေ output download လုပ်တဲ့အထိ အခြေခံ workflow ကို တစ်ဆင့်ချင်း လိုက်လုပ်ပါ။",
+      "ရုပ်ရှင်ထည့်တာကနေ MP4 နဲ့ SRT ရတဲ့အထိ အခြေခံ workflow ကို တစ်ဆင့်ချင်း လိုက်လုပ်ပါ။",
     intro:
-      "Beginner ဖြစ်ဖြစ် content ကို ပုံမှန် run နေသူဖြစ်ဖြစ် source တင်၊ setting ရွေး၊ generate လုပ်ပြီး output ကို review လုပ်နိုင်အောင် ဒီ guide ကို စီထားပါတယ်။",
+      "Beginner ဖြစ်ဖြစ် content ကို ပုံမှန် run နေသူဖြစ်ဖြစ် ရုပ်ရှင်ထည့်၊ setting ရွေး၊ recap ထုတ်ပြီး output ကို review လုပ်နိုင်အောင် ဒီ guide ကို စီထားပါတယ်။",
     sections: [
       {
-        title: "၁။ ကိုယ်လုပ်မယ့် content type ကို ရွေးပါ",
+        title: "၁။ App ကို install လုပ်ပြီး license key ထည့်ပါ",
         paragraphs: [
-          `Movie Recap, Thumbnail Generator, Voice Cloning နဲ့ Video Splitter ထဲက ကိုယ့် content နဲ့ကိုက်တဲ့ tool ကို ရွေးပါ။ ${knowledgeVideoNotice}`,
+          "app.oneclickai.studio account ထဲက installer နဲ့ license key ကို ယူပါ။ ပထမဆုံးဖွင့်ချိန်မှာ key ထည့်ပြီး လိုအပ်တာတွေကို တစ်ခါ download လုပ်ပါမယ်။ Download ကို ရပ်ပြီး ပြန်ဆက်နိုင်ပါတယ်။",
         ],
         bullets: [
-          "Movie recap-style source အတွက် Movie Recap",
-          knowledgeVideoNotice,
-          "Video idea ကနေ thumbnail လိုရင် Thumbnail Generator",
-          "ကိုယ်ပိုင်အသံကို content မှာသုံးချင်ရင် Voice Cloning",
-          "ပြီးစီးထားတဲ့ video ကို clips ခွဲချင်ရင် Video Splitter",
+          "ရုပ်ရှင်ကို recap လုပ်ဖို့ Movie Recap",
+          "ကိုယ့်အသံနဲ့ narration လိုရင် Voice Cloning",
+          "Thumbnail Generator, Video Splitter နဲ့ Knowledge Video က Desktop App မှာ မကြာမီ",
         ],
       },
       {
-        title: "၂။ သင့်တော်တဲ့ source ကို တင်ပါ",
+        title: "၂။ သင့်တော်တဲ့ ရုပ်ရှင်ကို ထည့်ပါ",
         paragraphs: [
-          "Video သို့မဟုတ် audio source ကို upload လုပ်ပါ။ Source quality, story flow, အသံရှင်းလင်းမှုနဲ့ ကိုယ်ရွေးထားတဲ့ tool တို့ကိုက်ညီမှုက output အပေါ် သက်ရောက်နိုင်ပါတယ်။",
+          "ရုပ်ရှင်ဖိုင်ကို ဆွဲထည့်ပါ၊ ဒါမှမဟုတ် link ကို paste လုပ်ပါ။ Source quality, story flow နဲ့ အသံရှင်းလင်းမှုက output အပေါ် သက်ရောက်နိုင်ပါတယ်။",
         ],
       },
       {
         title: "၃။ Voice, subtitle, timing နဲ့ mode ကို ရွေးပါ",
         paragraphs: [
-          "လိုအပ်တဲ့ voice, subtitle, timing နဲ့ output setting ကို ရွေးပါ။ Generate မလုပ်ခင် screen ပေါ်က estimated credit ကို စစ်ပါ။",
+          "Voice tab မှာ narrator ရွေးပါ။ Subtitles tab မှာ style ရွေးပါ။ Video tab မှာ မူရင်း logo နဲ့ စာတန်းကို ဖုံးပါ။ Live preview မှာ ထွက်မယ့်ပုံကို စစ်ပါ။",
         ],
       },
       {
-        title: "၄။ Generate လုပ်ပြီး output ကို review လုပ်ပါ",
+        title: "၄။ Recap ထုတ်ပြီး output ကို review လုပ်ပါ",
         paragraphs: [
-          "Generate ပြီးတဲ့အခါ voice, visual, subtitle timing နဲ့ စာသားကို publish မလုပ်ခင် ပြန်စစ်ပါ။ လိုအပ်ရင် SRT file သီးခြား download လုပ်ပြီး ကိုယ့် editing workflow ထဲ ဆက်သုံးနိုင်ပါတယ်။",
+          "ပြီးတဲ့ recap ကို Movies/One Click AI (Mac) သို့မဟုတ် Videos\\One Click AI (Windows) ထဲမှာ MP4 နဲ့ SRT အဖြစ် သိမ်းပေးပါတယ်။ Publish မလုပ်ခင် voice, subtitle timing နဲ့ စာသားကို ပြန်စစ်ပါ။ ပြင်ချင်ရင် narration, subtitle, video setting ပြင်ပြီး ပြန် render နိုင်ပါတယ်။",
         ],
       },
     ],
-    relatedToolSlugs: [
-      "movie-recap",
-      "thumbnail-generator",
-      "video-splitter",
-      "knowledge-video",
-      "voice-library",
-    ],
+    relatedToolSlugs: ["movie-recap", "voice-library"],
     videoResourceSlugs: ["movie-recap-walkthrough"],
   },
   {
@@ -687,7 +544,7 @@ export const guides: GuideArticle[] = [
       {
         title: "အသုံးပြုဖို့ လွယ်တဲ့ workflow",
         paragraphs: [
-          "YouTube သို့မဟုတ် ကိုယ်အသုံးပြုခွင့်ရှိတဲ့ source library ထဲက story flow ကောင်းပြီး context ရှင်းတဲ့ movie recap-style video ကို ရွေးပါ။ Popular ဖြစ်တာတစ်ခုတည်းကို quality guarantee လို့ မယူဆဘဲ source ကို ကိုယ်တိုင် review လုပ်ပြီးမှ upload တင်ပါ။",
+          "YouTube သို့မဟုတ် ကိုယ်အသုံးပြုခွင့်ရှိတဲ့ source library ထဲက story flow ကောင်းပြီး context ရှင်းတဲ့ movie recap-style video ကို ရွေးပါ။ Popular ဖြစ်တာတစ်ခုတည်းကို quality guarantee လို့ မယူဆဘဲ source ကို ကိုယ်တိုင် review လုပ်ပြီးမှ ထည့်ပါ။",
         ],
       },
       {
@@ -759,25 +616,6 @@ export const hasApprovedExampleAssets = exampleItems.some((item) =>
   Boolean(item.imageSrc)
 )
 
-export const creditRules = [
-  "Credit ဆိုတာ One Click AI ထဲမှာ content generate လုပ်တဲ့အခါ သုံးရတဲ့ billing unit ဖြစ်ပါတယ်။",
-  "၃ လစာ plan မှာ credits ကို တစ်လချင်းစီ ထည့်ပေးပါမယ်။ ၃ လစာလုံးကို တစ်ကြိမ်တည်း မထည့်ပေးပါ။",
-  "မသုံးဖြစ်တဲ့ monthly credits တွေက လစဉ် reset မှာ သက်တမ်းကုန်ပြီး နောက်လကို rollover မဖြစ်ပါ။",
-  "Source သို့မဟုတ် output ပိုရှည်ရင် credit ပိုကုန်နိုင်ပြီး quality mode နဲ့ generation settings ပေါ်မူတည်ပြီးလည်း ကွာနိုင်ပါတယ်။",
-  "Exact credit amount ကို generation screen ပေါ်က estimate မှာ စစ်ပြီးမှ စတင်ပါ။",
-]
-
-export const creditVideoRates = [
-  "Movie Recap: source footage duration အလိုက် approximately 3 credits per source minute",
-  "Exact credit amount ကို generate screen ပေါ်က estimate မှာ စစ်ပါ။",
-]
-
-export const creditSupportingToolRules = [
-  "Thumbnail Generator: thumbnail တစ်ပုံလျှင် 1 credit",
-  "Thumbnail Generator ကို regenerate လုပ်တိုင်း request အသစ်ဖြစ်ပြီး 1 credit ထပ်ကုန်ပါတယ်။",
-  "Video Splitter: အခမဲ့၊ credit မကုန်ပါ။",
-]
-
 export function getSupportUrl(channel: SupportChannel) {
   return siteConfig.support[channel]
 }
@@ -808,14 +646,9 @@ export function getExamplesForTool(toolSlug: ToolSlug) {
   return exampleItems.filter((example) => example.toolSlug === toolSlug)
 }
 
-export function getPlanCtaHref() {
+export function getLicenseCtaHref() {
   return siteConfig.appUrl
 }
-
-export const planCtaLabels = {
-  vip: "VIP ကို App မှာ ဝယ်ရန်",
-  vvip: "VVIP ကို App မှာ ဝယ်ရန်",
-} as const
 
 export const howToBuySteps = [
   {
@@ -831,14 +664,304 @@ export const howToBuySteps = [
   },
   {
     number: "03",
-    title: "Plan ရွေးပြီး KBZPay နဲ့ ငွေလွှဲပါ",
-    description:
-      "App ထဲက Plan ဝယ်မယ် ကိုနှိပ်ပြီး VIP သို့မဟုတ် VVIP ရွေးကာ KBZPay နဲ့ ငွေလွှဲပါ။",
+    title: "Desktop License ရွေးပြီး KBZPay နဲ့ ငွေလွှဲပါ",
+    description: "App ထဲမှာ Desktop License ကို ရွေးပြီး KBZPay နဲ့ ငွေလွှဲပါ။",
   },
   {
     number: "04",
-    title: "Payment screenshot တင်ပါ",
+    title: "Approve ရရင် Key နဲ့ App ကို ယူပါ",
     description:
-      "Payment screenshot ကို app ထဲမှာ တင်ပါ။ Support က approve လုပ်ပေးပါမယ်။",
+      `Payment screenshot တင်ပြီး Support က approve လုပ်ပေးရင် license key နဲ့ macOS/Windows installer ကို account ထဲမှာ ရပါမယ်။${preOrderDeliveryNote}`,
   },
 ] as const
+
+export const desktopStills = {
+  lastHarbor: "/images/desktop/stills/last-harbor.webp",
+  nightTrain: "/images/desktop/stills/night-train.webp",
+  redLantern: [
+    "/images/desktop/stills/red-lantern-01.webp",
+    "/images/desktop/stills/red-lantern-02.webp",
+    "/images/desktop/stills/red-lantern-03.webp",
+  ],
+} as const
+
+export const desktopAppNewRecapLabel = "ရုပ်ရှင်အသစ်"
+
+export const desktopAppRecaps = [
+  { title: "The Last Harbor", still: desktopStills.lastHarbor, progress: 72 },
+  { title: "Night Train", still: desktopStills.nightTrain, progress: null },
+  { title: "Red Lantern", still: desktopStills.redLantern[0], progress: null },
+] as const
+
+export const desktopRecapStages = [
+  "ရုပ်ရှင်ယူ",
+  "နားထောင်",
+  "Narration ရေး",
+  "အသံသွင်း",
+  "Video ထုတ်",
+] as const
+
+export const desktopRecapActiveStage = 3
+
+export const desktopSetupDemo = {
+  film: "The Last Harbor",
+  readyLabel: "✓ အဆင်သင့်",
+  filmMeta: "1:52:10 · 1080p · Chinese",
+  changeFilmLabel: "ရုပ်ရှင် ပြောင်းရန်",
+  sampleLabel: "Shoon နဲ့ ၁၀ စက္ကန့် နားထောင်ရန်",
+  previewNote: "Setting ပြောင်းတိုင်း preview ချက်ချင်း ပြောင်းပါတယ်။",
+  languageLabel: "Narration ဘာသာ",
+  languages: ["မြန်မာ", "English"],
+  voiceLabel: "အသံ · Play နှိပ်ပြီး နားထောင်ပါ",
+  lengthLabel: "Recap အရှည်",
+  lengths: ["တို", "အလယ်အလတ်", "ရှည်"],
+  activeLength: 1,
+  estimate: "ဒီစက်ပေါ်မှာ ၂၅ မိနစ်ခန့်",
+  rememberNote: "Setting တွေကို နောက်တစ်ခါအတွက် မှတ်ထားပါတယ်",
+  action: "Recap လုပ်မယ်",
+} as const
+
+export type DesktopBatchStatus = "done" | "failed" | "running" | "waiting"
+
+export const desktopBatchDemo = {
+  title: "Red Lantern",
+  current: "Episode 03",
+  meta: "မြန်မာ · Shoon",
+  summary: "Video ၃ / ၆ · ၁ ပြီး · ၁ ကျော်ခဲ့",
+  timeLeft: "အားလုံး ကျန်ချိန် ၂၈ မိနစ်ခန့်",
+  step: "အသံသွင်းနေပါတယ်",
+  videoTimeLeft: "ဒီ video ကျန်ချိန် ၄ မိနစ်ခန့်",
+  cancelLabel: "အားလုံး ရပ်ရန်",
+  episodes: [
+    { name: "Episode 01", status: "done", still: desktopStills.redLantern[0] },
+    { name: "Episode 02", status: "failed", still: desktopStills.redLantern[1] },
+    { name: "Episode 03", status: "running", still: desktopStills.redLantern[2] },
+    { name: "Episode 04", status: "waiting", still: desktopStills.redLantern[0] },
+    { name: "Episode 05", status: "waiting", still: desktopStills.redLantern[1] },
+    { name: "Episode 06", status: "waiting", still: desktopStills.redLantern[2] },
+  ],
+} as const
+
+export const desktopBatchStatusLabels: Record<DesktopBatchStatus, string> = {
+  done: "ပြီးပါပြီ",
+  failed: "မအောင်မြင်လို့ ကျော်ခဲ့",
+  running: "ကျန်ချိန် ၄ မိနစ်",
+  waiting: "စောင့်နေ",
+}
+
+export const desktopOutputFiles = [
+  { name: "The Last Harbor", kind: "mp4" },
+  { name: "The Last Harbor", kind: "srt" },
+  { name: "Night Train", kind: "mp4" },
+  { name: "Night Train", kind: "srt" },
+  { name: "Red Lantern", kind: "mp4" },
+  { name: "Red Lantern", kind: "srt" },
+] as const
+
+export const desktopSteps = [
+  {
+    title: "ရုပ်ရှင်ကို ရွေးပါ",
+    description:
+      "ဖိုင်ကို ဆွဲထည့်ပါ၊ ဒါမှမဟုတ် link ကို paste လုပ်ပါ။ တစ်ကားထက်ပိုလည်း တစ်ခါတည်း ထည့်နိုင်ပါတယ်။",
+  },
+  {
+    title: "အသံနဲ့ စာတန်းထိုး ရွေးပါ",
+    description:
+      "Narrator အသံ၊ subtitle style နဲ့ မူရင်း logo/စာတန်းကို ဖုံးမယ့်နေရာ ရွေးပါ။ Preview မှာ ထွက်မယ့်ပုံအတိုင်း မြင်ရပါမယ်။",
+  },
+  {
+    title: "Recap ကို ယူပါ",
+    description:
+      "Recap video နဲ့ SRT ဖိုင်ကို Movies (Mac) သို့မဟုတ် Videos (Windows) folder ထဲ အလိုအလျောက် သိမ်းပေးပါတယ်။ TikTok, Reels, Shorts မှာ တန်းတင်နိုင်ပါတယ်။",
+  },
+] as const
+
+export const desktopPickPoints = [
+  "ဖိုင်ကို ဆွဲထည့်ပါ၊ ဒါမှမဟုတ် link paste လုပ်ပါ။ Download progress၊ file size နဲ့ ကျန်ချိန်ကို ပြပါတယ်။",
+  "တစ်ခါ download လုပ်ပြီးသား link ကို ထပ်မဆွဲပါ။",
+  "ဘာသာစကား မရွေးပါ။ တရုတ်၊ အင်္ဂလိပ် ရုပ်ရှင်တွေကို အဓိကထားပါတယ်။ Narration ကို မြန်မာ သို့မဟုတ် English နဲ့ ထုတ်နိုင်ပါတယ်။",
+] as const
+
+export const desktopBenefits = [
+  {
+    title: "Credit မကုန်ပါ",
+    description:
+      "Recap တိုင်း ကိုယ့်စက်ပေါ်မှာ run တာမို့ ကားတစ်ကားချင်းစီအတွက် credit မနှုတ်ပါ။",
+  },
+  {
+    title: "ChatGPT နဲ့ Gemini အကောင့်တွေ မလိုပါ",
+    description:
+      "သင့်အကောင့်တွေကို Login ဝင်ခိုင်းတာ၊ ထိန်းချုပ်တာ လုံးဝမလုပ်ပါ။ Account Ban စိတ်ပူစရာ မလိုပါဘူး။",
+  },
+  {
+    title: "ရုပ်ရှင်က ကိုယ့်စက်ထဲမှာပဲ",
+    description: "ရုပ်ရှင်၊ transcript၊ narration တွေ အင်တာနက်ပေါ် မရောက်ပါ။",
+  },
+  {
+    title: "ကားအများကြီး တစ်ခါတည်း",
+    description:
+      "Batch နဲ့ တစ်ကားချင်း recap ထုတ်မလား၊ ကားအားလုံးကို recap တစ်ပုဒ်တည်း ပေါင်းမလား ရွေးပါ။",
+  },
+  {
+    title: "ရပ်သွားလည်း ဆက်လုပ်ပေးတယ်",
+    description:
+      "App ပိတ်သွားရင်၊ crash ဖြစ်ရင် ရပ်ခဲ့တဲ့နေရာကနေ ဆက်လုပ်ပါတယ်။",
+  },
+] as const
+
+export const desktopVoiceProfiles = ["Shoon", "Thazin", "Ko Banyar", "Htet Myat"] as const
+
+export const desktopSetupTabs = [
+  {
+    name: "Voice",
+    description: `${desktopVoiceProfiles.join(", ")} ထဲက ရွေးပြီး sample နားထောင်ပါ။ Voice Cloning နဲ့ ကိုယ့်အသံကိုလည်း သုံးနိုင်ပါတယ်။`,
+  },
+  {
+    name: "Subtitles",
+    description: "Built-in style ရွေးပါ၊ ကိုယ်ပိုင် style ဖန်တီးပြီး save ပါ။",
+  },
+  {
+    name: "Video",
+    description: "မူရင်း logo နဲ့ မူရင်း စာတန်းကို box နဲ့ ဖုံးပါ။",
+  },
+  {
+    name: "Live preview",
+    description:
+      "Setting အားလုံးပါတဲ့ frame ကို render မလုပ်ခင် မြင်ရပါတယ်။ Final video နဲ့ တစ်ထပ်တည်းပါ။",
+  },
+] as const
+
+export const desktopRunningPoints = [
+  "Running screen မှာ လက်ရှိအဆင့်နဲ့ ကျန်ချိန်ကို ပြပါတယ်။",
+  "ရုပ်ရှင်ထဲက dialogue ပြီးရင် narration စာကြောင်းတွေ တစ်ကြောင်းချင်း ပေါ်လာပါတယ်။",
+  "အသံမသွင်းရသေးတဲ့ narration စာကြောင်းကို ပြင်နိုင်ပါတယ်။",
+  "Recap အများကြီး တပြိုင်နက် run နိုင်ပါတယ်။ ရပ်ထားတာ၊ crash ဖြစ်သွားတာ ရှိရင် ရပ်ခဲ့တဲ့နေရာကနေ ဆက်ပါတယ်။",
+] as const
+
+export const desktopBatchModes = [
+  {
+    name: "Separate",
+    description:
+      "ကားတစ်ကားကို recap တစ်ပုဒ်စီ။ ကားတစ်ကားချင်းစီ setting သီးသန့်ပေးနိုင်ပါတယ်။ ပြီးရင် ဘယ်နှကား ပြီး၊ ဘယ်နှကား မအောင်မြင်ဆိုတာ ပြောပါတယ်။",
+  },
+  {
+    name: "Combined",
+    description:
+      "ကားအားလုံးကို အစဉ်လိုက် recap တစ်ပုဒ်တည်း ပေါင်းပါ။ အပိုင်းတစ်ခုချင်း ရပ်လိုက်၊ ဆက်လိုက် လုပ်နိုင်ပါတယ်။",
+  },
+] as const
+
+export const desktopFinishPoints = [
+  "ပြီးသွားတဲ့ recap video နဲ့ SRT ဖိုင်ကို Movies (Mac) သို့မဟုတ် Videos (Windows) folder ထဲ အလိုအလျောက် သိမ်းပေးပါတယ်။",
+  "Export နဲ့ ကြိုက်တဲ့ folder ထဲ copy ထပ်သိမ်းနိုင်ပါတယ်။",
+  "Narration၊ စာတန်းထိုး၊ video setting ကို ပြင်ပြီး ပြန် render ပါ။ ပြင်လိုက်တဲ့အပိုင်းကိုပဲ ပြန်လုပ်ပါတယ်။",
+] as const
+
+export const desktopOnlineUses = [
+  "License activate လုပ်ချိန်နဲ့ license စစ်ချိန်",
+  "App update",
+  "ပထမဆုံး တစ်ခါ download",
+  "Link ကနေ ရုပ်ရှင်ဆွဲချိန်",
+] as const
+
+export const desktopLocalData = ["ရုပ်ရှင်", "Transcript", "Narration", "အသံ", "Recap video"] as const
+
+export type SystemRequirement = {
+  label: string
+  mac: string
+  windows: string
+}
+
+export const desktopSystemRequirements: SystemRequirement[] = [
+  {
+    label: "OS",
+    mac: "macOS 11 Big Sur နဲ့ အထက်",
+    windows: "Windows 10 (22H2) သို့မဟုတ် Windows 11, 64-bit။ Windows on ARM မရပါ။",
+  },
+  {
+    label: "Processor",
+    mac: "Apple Silicon (M1 နဲ့ အထက်) ကို အကြံပြုပါတယ်။ Intel Mac လည်း ရပေမယ့် နှေးပါတယ်။",
+    windows: "64-bit (x64) processor",
+  },
+  {
+    label: "Memory",
+    mac: "အနည်းဆုံး 8 GB၊ 16 GB အကြံပြု",
+    windows: "အနည်းဆုံး 8 GB၊ 16 GB အကြံပြု",
+  },
+  {
+    label: "GPU",
+    mac: "Mac မှာ ပါပြီးသား၊ ထပ်မလိုပါ",
+    windows: "Graphics memory 8 GB ရှိတဲ့ GPU လိုပါတယ်",
+  },
+  {
+    label: "Disk",
+    mac: "ပထမဆုံး download အတွက် နေရာ 15 GB ခန့်",
+    windows: "ပထမဆုံး download အတွက် နေရာ 15 GB ခန့်",
+  },
+  {
+    label: "Internet",
+    mac: "Activate နဲ့ ပထမဆုံး download အတွက် တစ်ခါ။ ပြီးရင် license စစ်ချိန်၊ update နဲ့ link ကနေ ရုပ်ရှင်ဆွဲချိန်မှာပဲ လိုပါတယ်။",
+    windows: "Mac နဲ့ အတူတူပါ",
+  },
+]
+
+const licenseClosingCopy: Record<LicenseTier, { title: string; description: string }> = {
+  founding: {
+    title: "Founding batch မှာ နေရာ ၂၀ ပဲ ရှိပါတယ်",
+    description: `Pre-order ဈေး ${licenseOffers.founding.price} MMK က release date မတိုင်ခင်အထိပါ။ Release ပြီးရင် ${licenseOffers.regular.price} MMK ပါ။ app.oneclickai.studio မှာ ဝယ်ပါ။ Key နဲ့ installer ကို release date (${desktopReleaseLabel}) မှာ account ထဲ ရပါမယ်။`,
+  },
+  regular: {
+    title: "Movie Recap ကို ကိုယ့်စက်ပေါ်မှာ စထုတ်ပါ",
+    description: `${licenseOffers.regular.price} MMK တစ်ခါဝယ်ရုံပါ။ app.oneclickai.studio မှာ ဝယ်ပြီး key နဲ့ installer ကို account ထဲမှာ ယူပါ။`,
+  },
+}
+
+export const activeLicenseClosingCopy = licenseClosingCopy[activeLicenseTier]
+
+export const desktopRunningDemo = {
+  film: "The Last Harbor",
+  meta: "မြန်မာ · Shoon",
+  cancelLabel: "ရပ်ရန်",
+  step: "အသံသွင်းနေပါတယ်",
+  timeLeft: "ကျန်ချိန် ၆ မိနစ်ခန့်",
+  dialogue: "We leave at dawn. Don't look back.",
+  narration: [
+    {
+      text: "အရုဏ်တက်ချိန်မှာ သူတို့ မြို့ကနေ တိတ်တဆိတ် ထွက်ခွာဖို့ ဆုံးဖြတ်လိုက်ကြပါတယ်။",
+      state: "recorded",
+    },
+    {
+      text: "ဒါပေမဲ့ သူမ မသိခဲ့တာက နောက်ကနေ တစ်စုံတစ်ယောက် လိုက်လာနေတာပါပဲ။",
+      state: "recording",
+    },
+    {
+      text: "ဆိပ်ကမ်းရောက်တော့ သင်္ဘောက ထွက်သွားနှင့်ပြီ ဖြစ်နေပါတယ်။",
+      state: "editable",
+    },
+  ],
+} as const
+
+export const desktopRunningPanels = {
+  source: {
+    title: "ရုပ်ရှင်ထဲက စကား",
+    meta: "Chinese",
+    lines: [
+      { time: "00:01:12", text: "我们天亮就走。" },
+      { time: "00:01:16", text: "别回头。" },
+      { time: "00:01:25", text: "船几点开？" },
+    ],
+  },
+  narration: {
+    title: "ရေးပြီးသား Narration",
+    meta: "၁၃ ကြောင်း",
+    times: ["00:00", "00:14", "00:31"],
+  },
+} as const
+
+export const narrationStateLabels = {
+  recorded: "အသံသွင်းပြီး",
+  recording: "အသံသွင်းနေ",
+  editable: "ပြင်နိုင်သေး",
+} as const
+
+export const desktopDemoLabel = "ဥပမာ ပြသချက်"

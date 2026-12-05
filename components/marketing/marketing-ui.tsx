@@ -3,6 +3,7 @@ import type { ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import {
+  ArrowRight,
   ArrowUpRight,
   Check,
   Film,
@@ -18,12 +19,13 @@ import { GaClickLink } from "@/components/marketing/ga-click-link"
 import type { GaClickLocation } from "@/lib/analytics"
 import {
   type FAQItem,
-  type PricingPlan,
+  type LicenseOffer,
   type SupportChannel,
   type Tool,
-  getPlanCtaHref,
-  planCtaLabels,
+  activeLicenseTier,
+  getLicenseCtaHref,
   getSupportUrl,
+  licenseCtaLabel,
 } from "@/lib/site-content"
 import { cn } from "@/lib/utils"
 
@@ -217,53 +219,50 @@ export function ToolCard({ tool }: { tool: Tool }) {
   )
 }
 
-export function PricingCard({ plan }: { plan: PricingPlan }) {
-  const isFeatured = plan.name === "VVIP"
-  const href = getPlanCtaHref()
+export function LicenseCard({ offer }: { offer: LicenseOffer }) {
+  const isActive = offer.tier === activeLicenseTier
+  const href = getLicenseCtaHref()
 
   return (
     <article
-      className={cn("pricing-card", isFeatured && "pricing-card--featured")}
+      className={cn("license-card", isActive && "license-card--active")}
     >
-      <div className="pricing-card__topline">
-        <span className="pricing-card__name">{plan.name}</span>
-        {plan.badge ? (
-          <span className="pricing-card__badge">{plan.badge}</span>
+      <div className="license-card__topline">
+        <span className="license-card__name">{offer.name}</span>
+        {isActive ? (
+          <span className="license-card__badge">အခု ဝယ်နိုင်ပါတယ်</span>
         ) : null}
       </div>
-      <p className="pricing-card__price">{plan.price}</p>
-      <p className="pricing-card__period">တစ်လစာ</p>
-      <p className="pricing-card__description">{plan.description}</p>
-      {plan.valueSummary ? (
-        <p className="pricing-card__value-summary">{plan.valueSummary}</p>
-      ) : null}
-      <ul className="check-list">
-        {plan.features.map((feature) => (
-          <li key={feature}>
-            <Check aria-hidden="true" />
-            <span>{feature}</span>
-          </li>
-        ))}
-      </ul>
-      <ActionLink
-        analyticsLocation={isFeatured ? "pricing_vvip" : "pricing_vip"}
-        className="pricing-card__cta"
-        external={href.startsWith("http")}
-        href={href}
-        variant={isFeatured ? "primary" : "secondary"}
-      >
-        {isFeatured ? planCtaLabels.vvip : planCtaLabels.vip}
-      </ActionLink>
-      {isFeatured ? (
-        <Link
-          className="pricing-card__proof-link"
-          href="/tools/movie-recap#creator-results"
+      <p className="license-card__price">
+        {offer.price}
+        <span>MMK</span>
+      </p>
+      <p className="license-card__terms">{offer.terms}</p>
+      {isActive ? (
+        <ActionLink
+          analyticsLocation="pricing_license"
+          className="license-card__cta"
+          external={href.startsWith("http")}
+          href={href}
         >
-          Movie Recap creator results ကြည့်ရန်
-          <ArrowUpRight aria-hidden="true" />
-        </Link>
+          {licenseCtaLabel}
+          <ArrowRight aria-hidden="true" />
+        </ActionLink>
       ) : null}
     </article>
+  )
+}
+
+export function CheckList({ items }: { items: readonly string[] }) {
+  return (
+    <ul className="check-list">
+      {items.map((item) => (
+        <li key={item}>
+          <Check aria-hidden="true" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
   )
 }
 

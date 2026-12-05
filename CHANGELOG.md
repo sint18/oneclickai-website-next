@@ -2,6 +2,25 @@
 
 ## [Unreleased]
 
+## [0.0.17] - 2026-12-05
+
+### Added
+
+- Add a `/desktop` page for One Click AI Desktop covering the recap workflow, local privacy, license terms, and system requirements.
+- Add a pre-order countdown to the release date and a founding seats-left meter to the homepage offer.
+- Show the Desktop App running, setup, and batch screens on `/desktop`, built to follow the light and dark theme and scale down to phones.
+
+### Changed
+
+- Sell the one-time Desktop License (Founding and Regular) across the homepage, `/pricing`, `/tools`, guides, and FAQ instead of VIP and VVIP web plans.
+- Mark Movie Recap and Voice Cloning as available in the Desktop App and the other tools as coming soon.
+- Lead the homepage product section with icon-led Desktop App benefits and show the 3 recap steps in an app window.
+- Explain on the homepage, `/desktop`, and FAQ that the Desktop App never needs or touches ChatGPT, Gemini, or Google accounts.
+
+### Removed
+
+- Remove the VIP and VVIP plan comparison, the Smart Recap video comparison, and the `/credit` page, which now redirects to `/pricing`.
+
 ## [0.0.16] - 2026-11-11
 
 ### Changed
