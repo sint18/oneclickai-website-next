@@ -3794,7 +3794,7 @@
     margin-bottom: -1px;
   }
 
-  .desktop-hero__window {
+  .app-window.desktop-hero__window {
     border-bottom-right-radius: 0;
     border-bottom-left-radius: 0;
     border-bottom: 0;

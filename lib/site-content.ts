@@ -687,19 +687,19 @@ export const desktopScreenshots: DesktopScreenshot[] = [
     slug: "running",
     alt: "One Click AI Desktop Running screen with narration lines filling in",
     label: "Running screen",
-    src: null,
+    src: "/images/desktop/running.webp",
   },
   {
     slug: "setup",
     alt: "One Click AI Desktop setup with voice, subtitle and video tabs beside a live preview",
     label: "Voice · Subtitles · Video tabs",
-    src: null,
+    src: "/images/desktop/setup.webp",
   },
   {
     slug: "batch",
     alt: "One Click AI Desktop batch of several films in progress",
     label: "Batch progress",
-    src: null,
+    src: "/images/desktop/batch.webp",
   },
 ]
 
