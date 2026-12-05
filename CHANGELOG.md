@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Show the brand teal instead of a pink tint in the `/desktop` hero glow and file drop zone, and in other soft brand tints across the site.
+
 ## [0.0.17] - 2026-12-05
 
 ### Added
