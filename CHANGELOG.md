@@ -8,7 +8,7 @@
 
 - Add a `/desktop` page for One Click AI Desktop covering the recap workflow, local privacy, license terms, and system requirements.
 - Add a pre-order countdown to the release date and a founding seats-left meter to the homepage offer.
-- Show Desktop App screenshots of the running, setup, and batch screens on `/desktop`.
+- Show the Desktop App running, setup, and batch screens on `/desktop`, built to follow the light and dark theme and scale down to phones.
 
 ### Changed
 

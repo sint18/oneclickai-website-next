@@ -675,36 +675,64 @@ export const howToBuySteps = [
   },
 ] as const
 
-export type DesktopScreenshot = {
-  slug: "running" | "setup" | "batch"
-  alt: string
-  label: string
-  src: string | null
-}
+export const desktopStills = {
+  lastHarbor: "/images/desktop/stills/last-harbor.webp",
+  nightTrain: "/images/desktop/stills/night-train.webp",
+  redLantern: [
+    "/images/desktop/stills/red-lantern-01.webp",
+    "/images/desktop/stills/red-lantern-02.webp",
+    "/images/desktop/stills/red-lantern-03.webp",
+  ],
+} as const
 
-export const desktopScreenshots: DesktopScreenshot[] = [
-  {
-    slug: "running",
-    alt: "One Click AI Desktop Running screen with narration lines filling in",
-    label: "Running screen",
-    src: "/images/desktop/running.webp",
-  },
-  {
-    slug: "setup",
-    alt: "One Click AI Desktop setup with voice, subtitle and video tabs beside a live preview",
-    label: "Voice · Subtitles · Video tabs",
-    src: "/images/desktop/setup.webp",
-  },
-  {
-    slug: "batch",
-    alt: "One Click AI Desktop batch of several films in progress",
-    label: "Batch progress",
-    src: "/images/desktop/batch.webp",
-  },
-]
+export const desktopAppNewRecapLabel = "ရုပ်ရှင်အသစ်"
 
-export function getDesktopScreenshot(slug: DesktopScreenshot["slug"]) {
-  return desktopScreenshots.find((shot) => shot.slug === slug)
+export const desktopAppRecaps = [
+  { title: "The Last Harbor", still: desktopStills.lastHarbor, progress: 72 },
+  { title: "Night Train", still: desktopStills.nightTrain, progress: null },
+  { title: "Red Lantern", still: desktopStills.redLantern[0], progress: null },
+] as const
+
+export const desktopRecapStages = [
+  "ရုပ်ရှင်ယူ",
+  "နားထောင်",
+  "Narration ရေး",
+  "အသံသွင်း",
+  "Video ထုတ်",
+] as const
+
+export const desktopRecapActiveStage = 3
+
+export const desktopSetupDemo = {
+  film: "The Last Harbor",
+  filmMeta: "1:52:10 · 1080p · Chinese",
+  sampleLabel: "Shoon နဲ့ ၁၀ စက္ကန့် နားထောင်ရန်",
+  estimate: "ဒီစက်ပေါ်မှာ ၂၅ မိနစ်ခန့်",
+  action: "Recap လုပ်မယ်",
+} as const
+
+export type DesktopBatchStatus = "done" | "failed" | "running" | "waiting"
+
+export const desktopBatchDemo = {
+  title: "Red Lantern",
+  summary: "Video ၃ / ၆ · ၁ ပြီး · ၁ ကျော်ခဲ့",
+  timeLeft: "အားလုံး ကျန်ချိန် ၂၈ မိနစ်ခန့်",
+  cancelLabel: "အားလုံး ရပ်ရန်",
+  episodes: [
+    { name: "Episode 01", status: "done", still: desktopStills.redLantern[0] },
+    { name: "Episode 02", status: "failed", still: desktopStills.redLantern[1] },
+    { name: "Episode 03", status: "running", still: desktopStills.redLantern[2] },
+    { name: "Episode 04", status: "waiting", still: desktopStills.redLantern[0] },
+    { name: "Episode 05", status: "waiting", still: desktopStills.redLantern[1] },
+    { name: "Episode 06", status: "waiting", still: desktopStills.redLantern[2] },
+  ],
+} as const
+
+export const desktopBatchStatusLabels: Record<DesktopBatchStatus, string> = {
+  done: "ပြီးပါပြီ",
+  failed: "မအောင်မြင်လို့ ကျော်ခဲ့",
+  running: "ကျန်ချိန် ၄ မိနစ်",
+  waiting: "စောင့်နေ",
 }
 
 export const desktopOutputFiles = [

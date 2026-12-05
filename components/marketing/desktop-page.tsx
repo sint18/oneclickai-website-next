@@ -1,4 +1,3 @@
-import Image from "next/image"
 import type { CSSProperties, ReactNode } from "react"
 import {
   ArrowRight,
@@ -8,7 +7,6 @@ import {
   FileVideo,
   Folder,
   HardDrive,
-  ImageIcon,
   Link2,
   ShieldCheck,
   Upload,
@@ -21,11 +19,15 @@ import {
   FAQList,
   LicenseCard,
 } from "@/components/marketing/marketing-ui"
+import {
+  BatchScreen,
+  RunningScreen,
+  SetupScreen,
+} from "@/components/marketing/desktop-app-screens"
 import { SiteFooter } from "@/components/marketing/site-footer"
 import { SiteHeader } from "@/components/marketing/site-header"
 import {
   accountSafetyCopy,
-  type DesktopScreenshot,
   activeLicenseOffer,
   desktopBatchModes,
   desktopDemoLabel,
@@ -39,7 +41,6 @@ import {
   desktopSetupTabs,
   desktopSystemRequirements,
   faqs,
-  getDesktopScreenshot,
   getLicenseCtaHref,
   licenseCtaLabel,
   licenseIncludes,
@@ -69,35 +70,6 @@ function AppWindow({
         <span className="app-window__title">{title}</span>
       </div>
       <div className="app-window__body">{children}</div>
-    </div>
-  )
-}
-
-function ScreenshotSlot({ slug }: { slug: DesktopScreenshot["slug"] }) {
-  const shot = getDesktopScreenshot(slug)
-
-  if (!shot) {
-    return null
-  }
-
-  if (shot.src) {
-    return (
-      <Image
-        alt={shot.alt}
-        className="screenshot-slot__image"
-        height={900}
-        sizes="(max-width: 52rem) 100vw, 60vw"
-        src={shot.src}
-        width={1440}
-      />
-    )
-  }
-
-  return (
-    <div className="screenshot-slot" role="img" aria-label={shot.alt}>
-      <ImageIcon aria-hidden="true" />
-      <span>{shot.label}</span>
-      <small>App screenshot</small>
     </div>
   )
 }
@@ -184,7 +156,7 @@ function Hero() {
         </div>
         <div className="desktop-hero__stage">
           <AppWindow className="desktop-hero__window" title="One Click AI">
-            <ScreenshotSlot slug="running" />
+            <RunningScreen />
           </AppWindow>
           <ul className="desktop-hero__files" aria-label="Exported files">
             {heroFiles.map((file, index) => (
@@ -250,7 +222,7 @@ function SetUp() {
         />
         <div className="setup-layout">
           <AppWindow className="setup-layout__window" title="Recap setting">
-            <ScreenshotSlot slug="setup" />
+            <SetupScreen />
           </AppWindow>
           <dl className="setup-tabs">
             {desktopSetupTabs.map((tab) => (
@@ -325,7 +297,7 @@ function Batches() {
             ))}
           </div>
           <AppWindow className="batch-layout__window" title="Batch">
-            <ScreenshotSlot slug="batch" />
+            <BatchScreen />
           </AppWindow>
         </div>
       </div>
