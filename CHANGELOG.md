@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.0.17] - 2026-12-05
+
 ### Added
 
 - Add a `/desktop` page for One Click AI Desktop covering the recap workflow, local privacy, license terms, and system requirements.
