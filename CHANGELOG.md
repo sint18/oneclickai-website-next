@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+### Added
+
+- Add a `/desktop` page for One Click AI Desktop covering the recap workflow, local privacy, license terms, and system requirements.
+
+### Changed
+
+- Sell the one-time Desktop License (Founding and Regular) across the homepage, `/pricing`, `/tools`, guides, and FAQ instead of VIP and VVIP web plans.
+- Mark Movie Recap and Voice Cloning as available in the Desktop App and the other tools as coming soon.
+
+### Removed
+
+- Remove the VIP and VVIP plan comparison, the Smart Recap video comparison, and the `/credit` page, which now redirects to `/pricing`.
+
 ## [0.0.16] - 2026-11-11
 
 ### Changed

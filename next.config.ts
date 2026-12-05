@@ -11,8 +11,14 @@ const removedToolRedirects = [
   permanent: true,
 }))
 
+const retiredCreditRedirect = {
+  source: "/credit",
+  destination: "/pricing",
+  permanent: false,
+}
+
 const nextConfig: NextConfig = {
-  redirects: async () => removedToolRedirects,
+  redirects: async () => [...removedToolRedirects, retiredCreditRedirect],
 }
 
 export default nextConfig

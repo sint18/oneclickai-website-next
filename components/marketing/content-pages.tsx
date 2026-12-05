@@ -5,18 +5,17 @@ import Link from "next/link"
 import {
   ArrowRight,
   BookOpen,
-  Check,
   CheckCircle2,
   ExternalLink,
   PlayCircle,
-  X,
 } from "lucide-react"
 
-import { PlanChoice } from "@/components/marketing/plan-choice"
 import { SiteFooter } from "@/components/marketing/site-footer"
 import { SiteHeader } from "@/components/marketing/site-header"
 import {
   ActionLink,
+  CheckList,
+  LicenseCard,
   MediaSlot,
   SectionHeading,
   ToolCard,
@@ -25,25 +24,23 @@ import {
   type ExampleItem,
   type GuideArticle,
   type GuideSection,
-  type PlanComparisonValue,
   type Tool,
   type VideoResource,
   customerChannels,
   exampleItems,
   getExamplesForTool,
   getGuideBySlug,
-  getPlanCtaHref,
+  getLicenseCtaHref,
   getToolBySlug,
   getVideoResourceBySlug,
   getVideoResourcesForTool,
   guides,
   hasApprovedExampleAssets,
   movieRecapTestimonials,
-  planOffers,
-  planComparisonGroups,
-  planCtaLabels,
-  planTwoMinVideoEstimate,
-  plans,
+  desktopPlatformsNote,
+  licenseCtaLabel,
+  licenseIncludes,
+  licenseOffers,
   tools,
 } from "@/lib/site-content"
 import { cn } from "@/lib/utils"
@@ -278,14 +275,14 @@ function RelatedTools({ slugs }: { slugs: Tool["slug"][] }) {
 
 function ContentCta({
   description = "ကိုယ့် content type နဲ့ကိုက်တဲ့ workflow ကို One Click AI မှာ စတင်ကြည့်ပါ။",
-  eyebrow = "VVIP နဲ့ Movie Recap စတင်ရန်",
+  eyebrow = null,
   title = "ကိုယ့် workflow ကို စတင်ကြည့်ပါ။",
 }: {
   description?: string
   eyebrow?: string | null
   title?: string
 }) {
-  const href = getPlanCtaHref()
+  const href = getLicenseCtaHref()
 
   return (
     <section className="content-page__cta">
@@ -294,7 +291,7 @@ function ContentCta({
         <h2>{title}</h2>
         <p>{description}</p>
         <p>
-          Payment နဲ့ account activation ကို Messenger/Telegram support က
+          Payment နဲ့ license activation ကို Messenger/Telegram support က
           ကူညီပေးပါမယ်။
         </p>
       </div>
@@ -304,7 +301,7 @@ function ContentCta({
         href={href}
         variant="light"
       >
-        {planCtaLabels.vvip}
+        {licenseCtaLabel}
         <ArrowRight aria-hidden="true" />
       </ActionLink>
     </section>
@@ -412,8 +409,8 @@ export function GuidesIndexPage() {
       </section>
 
       <ContentCta
-        description="အသုံးပြုပုံနဲ့အတူ credit rates နဲ့ estimate စစ်ရမယ့်အချက်တွေကိုလည်း ကြိုဖတ်ထားပါ။"
-        title="အသုံးပြုနည်းသိပြီးမှ plan ရွေးပါ။"
+        description="Desktop App ကို ကိုယ့် Mac သို့မဟုတ် Windows ပေါ်မှာ run ပြီး credit မကုန်ဘဲ recap ထုတ်ပါ။"
+        title="အသုံးပြုနည်းသိပြီးရင် license ယူပါ။"
       />
     </ContentPageFrame>
   )
@@ -423,9 +420,8 @@ export function ToolsIndexPage() {
   return (
     <ContentPageFrame
       breadcrumbs={[{ label: "Tools" }]}
-      description="ကိုယ့် source နဲ့ content ရည်ရွယ်ချက်နဲ့ကိုက်တဲ့ tool ကို ရွေးပါ။ မကြာမီထွက်မယ့် tool တွေကို သီးခြားဖော်ပြထားပါတယ်။"
-      eyebrow="Creator tools"
-      title="ကိုယ့် niche အတွက် tool ကို ရွေးပါ။"
+      description="Desktop App မှာ Movie Recap နဲ့ Voice Cloning ပါပြီ။ ကျန်တဲ့ tool တွေ Desktop App ထဲ နောက်ပိုင်း လာပါမယ်။"
+      title="Movie Recap နဲ့ စပါ။ နောက်ထပ် tool တွေ Desktop App ထဲ လာပါမယ်။"
       structuredData={{
         "@context": "https://schema.org",
         "@type": "CollectionPage",
@@ -442,151 +438,52 @@ export function ToolsIndexPage() {
       </section>
 
       <ContentCta
-        description="ကိုယ့် content type နဲ့နေ့စဉ် output volume ကို support မှာ မေးပြီး သင့်တော်တဲ့ plan ကို ရွေးနိုင်ပါတယ်။"
-        title="ကိုယ့် workflow အတွက် tool ကို စတင်ရွေးပါ။"
+        description="Movie Recap နဲ့ Voice Cloning ကို Desktop App မှာ အခုသုံးနိုင်ပါတယ်။ ကျန်တဲ့ tool တွေ Desktop App ထဲ နောက်ပိုင်း လာပါမယ်။"
+        title="Desktop App နဲ့ စတင်ပါ။"
       />
     </ContentPageFrame>
   )
 }
 
-function PlanValue({ value }: { value: PlanComparisonValue }) {
-  if (value.kind === "included") {
-    return (
-      <span
-        aria-label="ပါဝင်ပါတယ်"
-        className="pricing-compare__value pricing-compare__value--included"
-      >
-        <Check aria-hidden="true" />
-        {value.label === "ပါဝင်ပါတယ်" ? null : <span>{value.label}</span>}
-      </span>
-    )
-  }
-
-  if (value.kind === "excluded") {
-    return (
-      <span
-        aria-label="မပါဝင်ပါ"
-        className="pricing-compare__value pricing-compare__value--excluded"
-      >
-        <X aria-hidden="true" />
-      </span>
-    )
-  }
-
-  return (
-    <span
-      className={cn(
-        "pricing-compare__value",
-        `pricing-compare__value--${value.kind}`
-      )}
-    >
-      {value.label}
-    </span>
-  )
-}
-
 export function PricingPage() {
-  const href = getPlanCtaHref()
+  const offers = Object.values(licenseOffers)
 
   return (
     <ContentPageFrame
       className="content-page--pricing"
       breadcrumbs={[{ label: "Pricing" }]}
-      description="အရင် plan ကို ရွေးပါ။ ပြီးရင် ၁ လစာ သို့မဟုတ် ၃ လစာ ကို ရွေးပါ။"
-      title="VIP နဲ့ VVIP ကို ရွေးပါ"
+      description={desktopPlatformsNote}
+      title="တစ်ခါဝယ်ရုံ။ လစဉ်ကြေး မရှိပါ။"
       structuredData={{
         "@context": "https://schema.org",
-        "@type": "WebPage",
-        name: "One Click AI Pricing",
-        description: "VIP နဲ့ VVIP plan comparison for One Click AI.",
+        "@type": "SoftwareApplication",
+        name: "One Click AI Desktop",
+        applicationCategory: "MultimediaApplication",
+        operatingSystem: "macOS, Windows",
+        offers: offers.map((offer) => ({
+          "@type": "Offer",
+          name: offer.name,
+          price: String(offer.priceValue),
+          priceCurrency: "MMK",
+        })),
       }}
     >
-      <section className="content-page__section">
-        <div className="plan-choices">
-          <PlanChoice
-            analyticsLocation="pricing_vip"
-            badge={plans[0].badge ?? ""}
-            defaultTerm="month"
-            external={isExternalHref(href)}
-            href={href}
-            label="VIP"
-            monthlyCredits={planOffers.VIP.monthlyCredits}
-            monthlyPrice={planOffers.VIP.monthlyPrice}
-            monthlyVideos={planTwoMinVideoEstimate.VIP}
-            savings={planOffers.VIP.savings}
-            termCredits={planOffers.VIP.termCredits}
-            termPrice={planOffers.VIP.termPrice}
-          />
-          <PlanChoice
-            analyticsLocation="pricing_vvip"
-            badge={plans[1].badge ?? ""}
-            defaultTerm="term"
-            external={isExternalHref(href)}
-            featured
-            href={href}
-            label="VVIP"
-            monthlyCredits={planOffers.VVIP.monthlyCredits}
-            monthlyPrice={planOffers.VVIP.monthlyPrice}
-            monthlyVideos={planTwoMinVideoEstimate.VVIP}
-            savings={planOffers.VVIP.savings}
-            termCredits={planOffers.VVIP.termCredits}
-            termPrice={planOffers.VVIP.termPrice}
-          />
+      <section className="content-page__section license-section">
+        <div className="license-grid">
+          {offers.map((offer) => (
+            <LicenseCard key={offer.tier} offer={offer} />
+          ))}
         </div>
-        <p className="pricing-compare__note">
-          ၃ လစာ plan ရဲ့ credits ကို တစ်လချင်းစီ ထည့်ပေးပါမယ်။ မသုံးဖြစ်တဲ့
-          monthly credits တွေက လစဉ် reset မှာ သက်တမ်းကုန်ပြီး နောက်လကို rollover
-          မဖြစ်ပါ။
-        </p>
-        <h2 className="plan-compare-heading">နှိုင်းယှဉ်ချက်</h2>
-        <div className="pricing-compare">
-          <table aria-label="VIP and VVIP plan comparison">
-            <thead>
-              <tr>
-                <th scope="col">Feature</th>
-                {plans.map((plan) => (
-                  <th key={plan.name} scope="col">
-                    <span className="pricing-compare__plan">{plan.name}</span>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {planComparisonGroups.map((group) => (
-                <Fragment key={group.heading ?? "plan"}>
-                  {group.heading ? (
-                    <tr className="pricing-compare__group">
-                      <th colSpan={3} scope="colgroup">
-                        {group.heading}
-                      </th>
-                    </tr>
-                  ) : null}
-                  {group.rows.map((row) => (
-                    <tr key={row.feature}>
-                      <th scope="row">{row.feature}</th>
-                      <td>
-                        <PlanValue value={row.vip} />
-                      </td>
-                      <td>
-                        <PlanValue value={row.vvip} />
-                      </td>
-                    </tr>
-                  ))}
-                </Fragment>
-              ))}
-            </tbody>
-          </table>
+        <div className="license-includes">
+          <h2>License တိုင်းမှာ ပါဝင်တာ</h2>
+          <CheckList items={licenseIncludes} />
         </div>
-        <p className="pricing-compare__note">
-          App ထဲမှာ plan နဲ့ သက်တမ်းကို ပြန်ရွေးပြီး ဝယ်ယူပါ။ Credit rates နဲ့ estimate
-          စစ်နည်းကို <Link href="/credit">Credit Rules</Link> မှာ ဖတ်နိုင်ပါတယ်။
+        <p className="license-note">
+          VIP နဲ့ VVIP web plan အသစ်တွေကို မရောင်းတော့ပါ။ မဝယ်ခင်{" "}
+          <Link href="/desktop#requirements">system requirements</Link> ကို
+          စစ်ပါ။ License ကို ငွေပြန်မအမ်းပါ။
         </p>
       </section>
-      <ContentCta
-        description="165,000 MMK၊ 720 credits။ 12,000 MMK ပိုသက်သာ။ App မှာ ဝယ်ယူပါ။"
-        eyebrow={null}
-        title="VVIP ၃ လစာ နဲ့ စတင်ပါ။"
-      />
     </ContentPageFrame>
   )
 }
@@ -632,12 +529,11 @@ function MovieRecapCaseStudies() {
 
       <article className="creator-case-study">
         <div className="creator-case-study__copy">
-          <p className="eyebrow">Featured VVIP customer story</p>
           <h3>
             Page ဖွင့်ပြီး ၅ ရက်အတွင်း monetization ရခဲ့တဲ့ Aung Khant Kyaw
           </h3>
           <p>
-            Aung Khant Kyaw က One Click AI နဲ့ Movie Recap content တွေ
+            Aung Khant Kyaw က One Click AI web app ရဲ့ Movie Recap နဲ့ content တွေ
             စတင်တင်ပြီး Page ဖွင့်ပြီး ၅ ရက်အတွင်း monetization ရခဲ့တယ်လို့
             မျှဝေထားပါတယ်။
           </p>
@@ -729,13 +625,12 @@ function MovieRecapCaseStudies() {
 
         <article className="creator-case-study creator-case-study--compact">
           <div className="creator-case-study__copy">
-            <p className="eyebrow">VVIP customer update</p>
             <h3>
               VVIP upgrade လုပ်ပြီးနောက် Creator Rewards/RPM status
               ပေါ်လာတယ်လို့ မျှဝေထားတဲ့ Sudir Golvash
             </h3>
             <p>
-              Sudir Golvash က VVIP upgrade လုပ်ပြီး video 7 ပုဒ်ခန့်တင်ပြီးနောက်
+              Sudir Golvash က web app မှာ VVIP upgrade လုပ်ပြီး video 7 ပုဒ်ခန့်တင်ပြီးနောက်
               Creator Rewards screen မှာ dollar/RPM status ပေါ်လာတယ်လို့
               မျှဝေထားပါတယ်။
             </p>
@@ -838,8 +733,8 @@ export function GuideArticlePage({ guide }: { guide: GuideArticle }) {
 
       <RelatedTools slugs={guide.relatedToolSlugs} />
       <ContentCta
-        description="Credit rates နဲ့ estimate စစ်ရမယ့်အချက်တွေကို Credit Rules မှာ ဖတ်ပါ။"
-        title="အသုံးမပြုခင် rules တွေကို သိထားပါ။"
+        description="Desktop App ကို app.oneclickai.studio မှာ ဝယ်ပြီး key နဲ့ installer ကို account ထဲမှာ ယူပါ။"
+        title="Movie Recap ကို ကိုယ့်စက်ပေါ်မှာ စထုတ်ပါ။"
       />
     </ContentPageFrame>
   )
@@ -851,20 +746,19 @@ export function ToolDetailPage({ tool }: { tool: Tool }) {
       <ContentPageFrame
         breadcrumbs={[{ label: "Tools", href: "/tools" }, { label: tool.name }]}
         title={tool.label}
-        eyebrow="မကြာမီ"
         description={tool.description}
       >
         <section className="content-page__section">
           <SectionHeading
-            title="လက်ရှိ အသုံးပြုနိုင်တဲ့ feature မဟုတ်သေးပါ။"
+            title="Desktop App မှာ မကြာမီ ထည့်ပေးပါမယ်။"
             description={tool.purpose}
           />
           <p>
-            ရရှိနိုင်မယ့်ရက်ကို မကြေညာသေးပါ။ လက်ရှိအသုံးပြုနိုင်တဲ့ tools တွေကို
-            အရင်လေ့လာနိုင်ပါတယ်။
+            ရရှိနိုင်မယ့်ရက်ကို မကြေညာသေးပါ။ Desktop App မှာ အခုသုံးနိုင်တဲ့
+            Movie Recap နဲ့ Voice Cloning ကို အရင်ကြည့်နိုင်ပါတယ်။
           </p>
-          <ActionLink href="/tools" variant="secondary">
-            လက်ရှိ Tools ကြည့်ရန်
+          <ActionLink href="/desktop" variant="secondary">
+            Desktop App ကြည့်ရန်
             <ArrowRight aria-hidden="true" />
           </ActionLink>
         </section>
@@ -874,7 +768,7 @@ export function ToolDetailPage({ tool }: { tool: Tool }) {
 
   const resources = getVideoResourcesForTool(tool.slug)
   const examples = getExamplesForTool(tool.slug)
-  const planHref = getPlanCtaHref()
+  const licenseHref = getLicenseCtaHref()
 
   return (
     <ContentPageFrame
@@ -886,13 +780,13 @@ export function ToolDetailPage({ tool }: { tool: Tool }) {
           <div className="content-page__hero-action">
             <ActionLink
               analyticsLocation="movie_recap"
-              external={isExternalHref(planHref)}
-              href={planHref}
+              external={isExternalHref(licenseHref)}
+              href={licenseHref}
             >
-              {planCtaLabels.vvip}
+              {licenseCtaLabel}
               <ArrowRight aria-hidden="true" />
             </ActionLink>
-            <span>app.oneclickai.studio မှာ ဝယ်ယူလို့ရပါပြီ။</span>
+            <span>{desktopPlatformsNote}</span>
           </div>
         ) : undefined
       }
@@ -916,7 +810,7 @@ export function ToolDetailPage({ tool }: { tool: Tool }) {
         "@type": "SoftwareApplication",
         name: `One Click AI ${tool.name}`,
         applicationCategory: "MultimediaApplication",
-        operatingSystem: "Web",
+        operatingSystem: "macOS, Windows",
         description: tool.description,
       }}
     >
@@ -940,7 +834,7 @@ export function ToolDetailPage({ tool }: { tool: Tool }) {
         <SectionHeading
           eyebrow="Quick start"
           title="ဒီလိုစတင်ပါ"
-          description="Source တင်တာကနေ output review လုပ်တာအထိ အခြေခံအဆင့်တွေကို လိုက်လုပ်ပါ။"
+          description="ရုပ်ရှင်ထည့်တာကနေ output review လုပ်တာအထိ အခြေခံအဆင့်တွေကို လိုက်လုပ်ပါ။"
         />
         <ol className="content-step-list">
           {tool.workflow.map((step, index) => (
@@ -1011,7 +905,7 @@ export function ToolDetailPage({ tool }: { tool: Tool }) {
 
       <RelatedGuides slugs={tool.relatedGuideSlugs} />
       <ContentCta
-        description="Source နဲ့ output ရည်ရွယ်ချက်ကို support မှာ ပြောပြီး သင့်တော်တဲ့ plan ကို မေးနိုင်ပါတယ်။"
+        description="Desktop App ကို app.oneclickai.studio မှာ ဝယ်ပြီး key နဲ့ installer ကို account ထဲမှာ ယူပါ။"
         title={`${tool.name} workflow ကို စတင်ကြည့်ပါ။`}
       />
     </ContentPageFrame>

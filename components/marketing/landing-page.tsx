@@ -1,9 +1,8 @@
-import { ArrowRight, BadgeCheck, ShieldCheck, WandSparkles } from "lucide-react"
+import { ArrowRight, BadgeCheck, HardDrive, ShieldCheck } from "lucide-react"
 import Image from "next/image"
 
 import { CopyAppLink } from "@/components/marketing/copy-app-link"
 import { HeroWorkspace } from "@/components/marketing/hero-workspace"
-import { RecapComparison } from "@/components/marketing/recap-comparison"
 import {
   ActionLink,
   FAQList,
@@ -15,23 +14,25 @@ import {
 import { SiteFooter } from "@/components/marketing/site-footer"
 import { SiteHeader } from "@/components/marketing/site-header"
 import {
+  activeLicenseOffer,
+  activeLicenseTier,
+  desktopBenefits,
+  desktopPlatformsNote,
+  desktopSteps,
   faqs,
-  getPlanCtaHref,
-  getVideoResourceBySlug,
+  getLicenseCtaHref,
   howToBuySteps,
-  plans,
+  licenseCtaLabel,
+  licenseOffers,
   siteConfig,
   tools,
 } from "@/lib/site-content"
-
-const heroDemoHref =
-  getVideoResourceBySlug("movie-recap-walkthrough")?.href ?? "/examples"
 
 const proofItems = [
   {
     label: "၅ ရက်အတွင်း",
     detail:
-      "Page ဖွင့်ပြီး Movie Recap content စတင်တင်ကာ monetization ရခဲ့တယ်လို့ Aung Khant Kyaw က မျှဝေထားပါတယ်။",
+      "Page ဖွင့်ပြီး web app ရဲ့ Movie Recap နဲ့ content စတင်တင်ကာ monetization ရခဲ့တယ်လို့ Aung Khant Kyaw က မျှဝေထားပါတယ်။",
   },
   {
     label: "16 posts",
@@ -47,27 +48,6 @@ const proofItems = [
   },
 ]
 
-const workflowSteps = [
-  {
-    number: "01",
-    title: "Source ကို ရွေးပါ",
-    description:
-      "ဇာတ်လမ်း flow ရှင်းတဲ့ source video ကို ရွေးပါ။",
-  },
-  {
-    number: "02",
-    title: "Video တင်ပြီး setting ရွေးပါ",
-    description:
-      "Movie Recap tool ထဲမှာ source တင်ပြီး voice, subtitle နဲ့ output setting ကို ရွေးပါ။",
-  },
-  {
-    number: "03",
-    title: "Download လုပ်ပြီး တင်ပါ",
-    description:
-      "Recap video ကို download လုပ်ပြီး TikTok, Reels နဲ့ Shorts မှာ တင်နိုင်ပါတယ်။",
-  },
-]
-
 function StructuredData() {
   const schema = {
     "@context": "https://schema.org",
@@ -80,18 +60,17 @@ function StructuredData() {
       },
       {
         "@type": "SoftwareApplication",
-        name: siteConfig.name,
+        name: "One Click AI Desktop",
         applicationCategory: "MultimediaApplication",
-        operatingSystem: "Web",
+        operatingSystem: "macOS, Windows",
         description: siteConfig.description,
-        offers: plans.map((plan) => ({
+        offers: {
           "@type": "Offer",
-          name: `${plan.name} plan`,
-          price: plan.name === "VIP" ? "35000" : "59000",
+          name: activeLicenseOffer.name,
+          price: String(activeLicenseOffer.priceValue),
           priceCurrency: "MMK",
-          priceValidUntil: "2026-12-31",
           availability: "https://schema.org/InStock",
-        })),
+        },
       },
       {
         "@type": "FAQPage",
@@ -115,7 +94,41 @@ function StructuredData() {
   )
 }
 
+function FoundingOffer() {
+  if (activeLicenseTier !== "founding") {
+    return null
+  }
+
+  const href = getLicenseCtaHref()
+
+  return (
+    <section className="site-shell offer-strip" aria-labelledby="offer-title">
+      <div className="offer-strip__copy">
+        <h2 id="offer-title">
+          ပထမဆုံး creator ၂၀ ယောက်အတွက် {licenseOffers.founding.price} MMK
+        </h2>
+        <p>
+          ၇ ရက်အတွင်းသာ ရပါမယ်။ ပြီးရင် {licenseOffers.regular.price} MMK
+          ဖြစ်ပါမယ်။ တစ်ခါဝယ်ရုံပါ။ Major version တစ်ခုလုံးရဲ့ update အားလုံး
+          ပါဝင်ပါတယ်။
+        </p>
+      </div>
+      <ActionLink
+        analyticsLocation="home_offer"
+        external={href.startsWith("http")}
+        href={href}
+        variant="light"
+      >
+        {licenseCtaLabel}
+        <ArrowRight aria-hidden="true" />
+      </ActionLink>
+    </section>
+  )
+}
+
 export function LandingPage() {
+  const licenseHref = getLicenseCtaHref()
+
   return (
     <>
       <SiteHeader />
@@ -124,59 +137,50 @@ export function LandingPage() {
           <div className="hero-section__stage">
             <div className="site-shell hero-section__inner">
               <div className="hero-copy">
-                <h1>
-                  မြန်မာအသံနဲ့ စာတန်းထိုးပါတဲ့ Movie Recap Video ဖန်တီးပါ။
-                </h1>
+                <h1>ကိုယ့်ကွန်ပျူတာပေါ်မှာတင် မြန်မာအသံနဲ့ Movie Recap ထုတ်ပါ။</h1>
                 <p className="hero-copy__description">
-                  Editing မတတ်လည်း Movie Recap စလုပ်နိုင်ပါတယ်။ Source video
-                  တင်ပြီး Click တစ်ချက်နှိပ်ရုံပါပဲ
+                  ရုပ်ရှင်ဖိုင် ထည့်လိုက်ရုံနဲ့ မြန်မာ narration၊ အသံ၊
+                  စာတန်းထိုးပါတဲ့ recap video ရပါမယ်။ Credit မကုန်၊ လစဉ်ကြေး
+                  မရှိ၊ ရုပ်ရှင်ကို ဘယ်ကိုမှ upload မတင်ရပါ။
                 </p>
                 <div className="hero-actions">
-                  <ActionLink href="/pricing">
-                    Plan နှင့် ဈေးနှုန်း ကြည့်ရန်
+                  <ActionLink
+                    analyticsLocation="hero_start"
+                    external={licenseHref.startsWith("http")}
+                    href={licenseHref}
+                  >
+                    {licenseCtaLabel} · {activeLicenseOffer.price} MMK
                     <ArrowRight aria-hidden="true" />
                   </ActionLink>
-                  <ActionLink
-                    href="#comparison"
-                    variant="secondary"
-                  >
-                    နမူနာ Video ကြည့်ရန်
+                  <ActionLink href="/desktop" variant="secondary">
+                    Desktop App အကြောင်း ကြည့်ရန်
                   </ActionLink>
                 </div>
                 <div className="hero-note">
                   <BadgeCheck aria-hidden="true" />
-                  <span>KBZPay ဖြင့် ဝယ်ယူနိုင်ပါတယ်။</span>
+                  <span>{desktopPlatformsNote}</span>
                 </div>
               </div>
               <HeroWorkspace />
             </div>
           </div>
         </section>
-        <section className="section comparison" id="comparison" aria-labelledby="comparison-title">
-          <div className="site-shell">
-            <div className="comparison__intro">
-              <div><h2 id="comparison-title">Original Video ကနေ<br />Smart Recap အဖြစ်</h2><p>မူရင်း video နဲ့ Smart Recap ရလဒ်ကို ယှဉ်ကြည့်ပါ။</p></div>
-              <div className="comparison__intro-detail"><p>မူရင်း video မှာ narration မပါလည်း ရပါတယ်။ Smart Recap က video ထဲက မြင်ကွင်းတွေကို နားလည်ပြီး မြန်မာအသံ၊ စာတန်းထိုးနဲ့ ပြန်ပြောပြပေးပါတယ်။</p><ActionLink href={heroDemoHref} external={heroDemoHref.startsWith("http")} analyticsLocation="hero_demo" variant="text">အသုံးပြုပုံ Video ကြည့်ရန် <ArrowRight aria-hidden="true" /></ActionLink></div>
-            </div>
-            <RecapComparison />
-            <div className="comparison-benefits" aria-label="Smart Recap ရဲ့ အားသာချက်များ">
-              <div><h3>Narration/Voice over ပါစရာမလို</h3><p>မူရင်း video မှာ narration မပါလည်း မြင်ကွင်းတွေကနေ content ဖန်တီးနိုင်ပါတယ်။</p></div>
-              <div><h3>Movie Recap ထက် ပိုပါတယ်</h3><p>ရုပ်ရှင်တစ်မျိုးတည်းမဟုတ်ဘဲ video အမျိုးအစားအမျိုးမျိုးနဲ့ အသုံးပြုနိုင်ပါတယ်။</p></div>
-              <div><h3>မြန်မာအသံနဲ့ စာတန်းထိုး တစ်ခါတည်းပါမယ်</h3><p>အဆင့်မြင့် မြန်မာအသံနဲ့ အချိန်ကိုက် စာတန်းထိုးတွေ ရရှိနိုင်ပါတယ်။</p></div>
-              <div><h3>AI Agent နဲ့ အလိုအလျောက် Edit လုပ်ပေးတယ်</h3><p>AI Agent တွေက video ကို အလိုအလျောက် ပြုပြင်ပေးပြီး copyright claim ဖြစ်နိုင်ခြေကို လျှော့ချပေးပါတယ်။</p></div>
-            </div>
-          </div>
-        </section>
+
+        <FoundingOffer />
+
         <div
           className="site-shell trust-strip"
           aria-label="Real creator result"
         >
           <div className="trust-strip__intro">
-            <p className="eyebrow">Real creator result</p>
             <strong>
-              Movie Recap content တင်ပြီး ၅ ရက်အတွင်း monetization ရခဲ့တဲ့ VVIP
-              creator
+              One Click AI web app ရဲ့ Movie Recap နဲ့ ၅ ရက်အတွင်း
+              monetization ရခဲ့တဲ့ creator
             </strong>
+            <p className="trust-strip__method">
+              Desktop App က ဒီ Movie Recap method အတိုင်းပဲ ကိုယ့်စက်ပေါ်မှာ run
+              ပါတယ်။
+            </p>
           </div>
           <div
             className="trust-strip__evidence"
@@ -212,30 +216,35 @@ export function LandingPage() {
 
         <section className="section section--wash" id="product">
           <div className="site-shell" id="how-it-works">
-            <div id="audience">
-              <SectionHeading
-                eyebrow="Simple by design"
-                title="Source ကနေ output အထိ အဆင့် ၃ ဆင့်"
-                description="Movie Recap ပုံမှန်တင်ချင်တဲ့ creator တွေအတွက် voice tool၊ editor နဲ့ subtitle tool တွေကို သီးခြားပြောင်းသုံးရတဲ့အလုပ် လျှော့ပေးပါတယ်။"
-              />
-            </div>
+            <SectionHeading
+              title="ရုပ်ရှင်ကနေ recap အထိ အဆင့် ၃ ဆင့်"
+              description="Voice tool၊ editor နဲ့ subtitle tool တွေကို သီးခြားပြောင်းသုံးစရာ မလိုဘဲ app တစ်ခုတည်းမှာ ပြီးပါတယ်။"
+            />
             <ol className="steps-grid">
-              {workflowSteps.map((step) => (
-                <li className="step-card" key={step.number}>
-                  <span className="step-card__number">{step.number}</span>
+              {desktopSteps.map((step, index) => (
+                <li className="step-card" key={step.title}>
+                  <span className="step-card__number">0{index + 1}</span>
                   <h3>{step.title}</h3>
                   <p>{step.description}</p>
                 </li>
               ))}
             </ol>
+            <div className="comparison-benefits desktop-benefits">
+              {desktopBenefits.map((benefit) => (
+                <div key={benefit.title}>
+                  <h3>{benefit.title}</h3>
+                  <p>{benefit.description}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
+
         <section className="section" id="tools">
           <div className="site-shell">
             <SectionHeading
-              eyebrow="Creator tools"
-              title="ကိုယ့် content အတွက် tool ကို ရွေးပါ"
-              description="Tool တစ်ခုချင်းစီရဲ့ အသုံးပြုပုံနဲ့ plan မှာ ပါဝင်မှုကို ကြည့်ပါ။ မကြာမီ ထွက်မယ့် tool တွေကို သီးခြားဖော်ပြထားပါတယ်။"
+              title="Movie Recap နဲ့ စပါ။ နောက်ထပ် tool တွေ Desktop App ထဲ လာပါမယ်။"
+              description="Desktop App မှာ Movie Recap နဲ့ Voice Cloning ပါပြီ။ ကျန်တဲ့ tool တွေ Desktop App ထဲ နောက်ပိုင်း လာပါမယ်။"
             />
             <div className="tool-grid">
               {tools.map((tool) => (
@@ -244,12 +253,12 @@ export function LandingPage() {
             </div>
           </div>
         </section>
+
         <section className="section section--wash" id="pricing">
           <div className="site-shell" id="reliability">
             <SectionHeading
-              eyebrow="How to buy"
-              title="Plan ဝယ်ပြီး စတင်ရန်"
-              description="App မှာ VIP သို့မဟုတ် VVIP ရွေးပြီး KBZPay နဲ့ ငွေလွှဲပါ။ Payment screenshot တင်ရင် Support က approve လုပ်ပေးပါမယ်။"
+              title="License ဝယ်ပြီး စတင်ရန်"
+              description="App မှာ Desktop License ရွေးပြီး KBZPay နဲ့ ငွေလွှဲပါ။ Support က approve လုပ်ပြီးရင် key နဲ့ installer ကို account ထဲမှာ ရပါမယ်။"
             />
             <ol className="how-to-buy-steps">
               {howToBuySteps.map((step) => (
@@ -265,9 +274,9 @@ export function LandingPage() {
                 analyticsLocation="how_to_buy_app"
                 className="how-to-buy-actions__purchase"
                 external
-                href={getPlanCtaHref()}
+                href={licenseHref}
               >
-                App မှာ Plan ဝယ်ရန်
+                App မှာ License ဝယ်ရန်
                 <ArrowRight aria-hidden="true" />
               </ActionLink>
               <div className="how-to-buy-actions__support">
@@ -291,30 +300,28 @@ export function LandingPage() {
               <div className="how-to-buy-actions__utility">
                 <CopyAppLink variant="text" />
                 <ActionLink href="/pricing" variant="text">
-                  VIP နှင့် VVIP ကို နှိုင်းယှဉ်ရန်
+                  Founding နဲ့ Regular license ကြည့်ရန်
                   <ArrowRight aria-hidden="true" />
                 </ActionLink>
               </div>
             </div>
           </div>
         </section>
+
         <section className="section" id="faq">
           <div className="site-shell faq-section">
             <SectionHeading
-              eyebrow="Before you start"
               title="မဝယ်ခင် သိထားသင့်တာတွေ"
-              description="Plan၊ source နဲ့ output အကြောင်း ကြိုဖတ်ပါ။"
+              description="License၊ စက်နဲ့ output အကြောင်း ကြိုဖတ်ပါ။"
             />
             <FAQList items={faqs} />
           </div>
         </section>
+
         <section className="section policy-strip">
           <div className="site-shell policy-strip__inner">
             <div>
-              <p className="eyebrow">Use it with confidence</p>
-              <h2>
-                Advanced AI နဲ့ ready-to-post output ကို ယုံကြည်စွာ အသုံးပြုပါ။
-              </h2>
+              <h2>ယုံကြည်စွာ အသုံးပြုဖို့ ဒါတွေကို သိထားပါ။</h2>
             </div>
             <div className="policy-grid">
               <div>
@@ -334,11 +341,12 @@ export function LandingPage() {
                 </p>
               </div>
               <div>
-                <WandSparkles aria-hidden="true" />
-                <strong>Highest Quality</strong>
+                <HardDrive aria-hidden="true" />
+                <strong>ကိုယ့်စက်ပေါ်မှာ run တယ်</strong>
                 <p>
-                  အကောင်းဆုံး ready-to-post quality နဲ့ ထုတ်ပေးလို့ download
-                  လုပ်ပြီး တန်းတင်နိုင်ပါတယ်။
+                  ပထမဆုံးဖွင့်ချိန်မှာ license key ထည့်ပြီး လိုအပ်တာတွေ တစ်ခါ
+                  download လုပ်ပါမယ်။ ပြီးရင် အင်တာနက်မရှိလည်း recap
+                  ထုတ်နိုင်ပါတယ်။
                 </p>
               </div>
             </div>

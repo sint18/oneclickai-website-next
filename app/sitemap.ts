@@ -15,6 +15,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: `${siteConfig.siteUrl}/desktop`,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: `${siteConfig.siteUrl}/tools`,
       changeFrequency: "monthly",
       priority: 0.8,
@@ -38,11 +43,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${siteConfig.siteUrl}/privacy`,
       changeFrequency: "yearly",
       priority: 0.4,
-    },
-    {
-      url: `${siteConfig.siteUrl}/credit`,
-      changeFrequency: "monthly",
-      priority: 0.6,
     },
   ]
 

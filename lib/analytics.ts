@@ -3,15 +3,16 @@ import { z } from "zod"
 import { siteConfig } from "@/lib/site-content"
 
 export const gaClickLocationSchema = z.enum([
-  "header_vvip",
+  "header_license",
   "header_app",
   "hero_start",
   "hero_demo",
-  "pricing_vip",
-  "pricing_vvip",
+  "home_offer",
+  "desktop_hero",
+  "pricing_license",
   "content_cta",
   "movie_recap",
-  "footer_vvip",
+  "footer_license",
   "footer_app",
   "resource_card",
   "footer_social",

@@ -7,7 +7,13 @@ import {
   SupportIcon,
   SupportLink,
 } from "@/components/marketing/marketing-ui"
-import { getPlanCtaHref, planCtaLabels, siteConfig } from "@/lib/site-content"
+import {
+  activeLicenseClosingCopy,
+  getLicenseCtaHref,
+  licenseCtaLabel,
+  navigation,
+  siteConfig,
+} from "@/lib/site-content"
 
 export function SiteFooter() {
   return (
@@ -15,27 +21,18 @@ export function SiteFooter() {
       <div className="site-shell">
         <div className="site-footer__cta">
           <div>
-            <p className="eyebrow eyebrow--light">
-              Movie Recap workflow ကို စတင်ဖို့ ready ဖြစ်ပြီလား
-            </p>
-            <h2>
-              VVIP နဲ့ Movie Recap content တွေကို အချိန်တိုအတွင်း ဖန်တီးပါ။
-            </h2>
-            <p>
-              ကိုယ်လုပ်မယ့် content type နဲ့ source video ဘယ်လောက်ရှည်လဲ ပြောပါ။
-              VVIP plan ကို app.oneclickai.studio မှာ ဝယ်ယူလို့ရပါပြီ။
-              အကောင့်ရှိပြီးသားဆို app.oneclickai.studio မှာ ဝင်ပါ။
-            </p>
+            <h2>{activeLicenseClosingCopy.title}</h2>
+            <p>{activeLicenseClosingCopy.description}</p>
           </div>
           <div className="site-footer__support-links">
             <ActionLink
-              analyticsLocation="footer_vvip"
+              analyticsLocation="footer_license"
               className="site-footer__purchase"
               external
-              href={getPlanCtaHref()}
+              href={getLicenseCtaHref()}
               variant="light"
             >
-              {planCtaLabels.vvip}
+              {licenseCtaLabel}
             </ActionLink>
             <div className="site-footer__support-channels">
               <SupportLink channel="messenger">
@@ -73,17 +70,16 @@ export function SiteFooter() {
           <div className="site-footer__links">
             <div>
               <p className="site-footer__label">Explore</p>
-              <Link href="/#product">Product</Link>
-              <Link href="/tools">Tools</Link>
-              <Link href="/guide">Guide</Link>
-              <Link href="/pricing">Pricing</Link>
-              <Link href="/#faq">FAQ</Link>
+              {navigation.map((item) => (
+                <Link href={item.href} key={item.href}>
+                  {item.label}
+                </Link>
+              ))}
             </div>
             <div>
               <p className="site-footer__label">Policies</p>
               <Link href="/terms">Terms</Link>
               <Link href="/privacy">Privacy</Link>
-              <Link href="/credit">Credit Rules</Link>
             </div>
             <div>
               <p className="site-footer__label">Follow AI Code Lab</p>
