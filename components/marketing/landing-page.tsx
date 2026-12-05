@@ -1,4 +1,15 @@
-import { ArrowRight, BadgeCheck, HardDrive, ShieldCheck } from "lucide-react"
+import {
+  ArrowRight,
+  AudioLines,
+  BadgeCheck,
+  Film,
+  FolderDown,
+  HardDrive,
+  InfinityIcon,
+  Layers,
+  RotateCcw,
+  ShieldCheck,
+} from "lucide-react"
 import Image from "next/image"
 import type { CSSProperties } from "react"
 
@@ -37,6 +48,9 @@ import {
   siteConfig,
   tools,
 } from "@/lib/site-content"
+
+const benefitIcons = [InfinityIcon, ShieldCheck, HardDrive, Layers, RotateCcw]
+const stepIcons = [Film, AudioLines, FolderDown]
 
 const proofItems = [
   {
@@ -268,27 +282,62 @@ export function LandingPage() {
         </div>
 
         <section className="section section--wash" id="product">
-          <div className="site-shell" id="how-it-works">
-            <SectionHeading
-              title="ရုပ်ရှင်ကနေ recap အထိ အဆင့် ၃ ဆင့်"
-              description="Voice tool၊ editor နဲ့ subtitle tool တွေကို သီးခြားပြောင်းသုံးစရာ မလိုဘဲ app တစ်ခုတည်းမှာ ပြီးပါတယ်။"
-            />
-            <ol className="steps-grid">
-              {desktopSteps.map((step, index) => (
-                <li className="step-card" key={step.title}>
-                  <span className="step-card__number">0{index + 1}</span>
-                  <h3>{step.title}</h3>
-                  <p>{step.description}</p>
-                </li>
-              ))}
-            </ol>
-            <div className="comparison-benefits desktop-benefits">
-              {desktopBenefits.map((benefit) => (
-                <div key={benefit.title}>
-                  <h3>{benefit.title}</h3>
-                  <p>{benefit.description}</p>
-                </div>
-              ))}
+          <div className="site-shell product-overview" id="how-it-works">
+            <div>
+              <SectionHeading
+                title="သင့်ကွန်ပျူတာပေါ်မှာတင် စိတ်ချလက်ချ Recap ဖန်တီးပါ"
+                description="Voice tool၊ editor နဲ့ subtitle tool တွေကို သီးခြားပြောင်းသုံးစရာ မလိုဘဲ app တစ်ခုတည်းမှာ ပြီးပါတယ်။"
+              />
+              <ul className="product-benefits">
+                {desktopBenefits.map((benefit, index) => {
+                  const Icon = benefitIcons[index] ?? BadgeCheck
+                  return (
+                    <li key={benefit.title}>
+                      <span className="product-benefits__icon">
+                        <Icon aria-hidden="true" />
+                      </span>
+                      <div>
+                        <h3>{benefit.title}</h3>
+                        <p>{benefit.description}</p>
+                      </div>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+            <div className="product-window">
+              <div className="product-window__bar">
+                <span className="product-window__dots" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <h3 className="product-window__title" id="product-steps-title">
+                  ရုပ်ရှင်ကနေ Recap အထိ အဆင့် ၃ ဆင့်
+                </h3>
+              </div>
+              <ol
+                aria-labelledby="product-steps-title"
+                className="product-window__steps"
+              >
+                {desktopSteps.map((step, index) => {
+                  const Icon = stepIcons[index] ?? BadgeCheck
+                  return (
+                    <li key={step.title}>
+                      <span className="product-window__step-icon">
+                        <Icon aria-hidden="true" />
+                      </span>
+                      <div>
+                        <span className="product-window__step-number">
+                          0{index + 1}
+                        </span>
+                        <h4>{step.title}</h4>
+                        <p>{step.description}</p>
+                      </div>
+                    </li>
+                  )
+                })}
+              </ol>
             </div>
           </div>
         </section>

@@ -10,6 +10,7 @@ import {
   HardDrive,
   ImageIcon,
   Link2,
+  ShieldCheck,
   Upload,
   Wifi,
 } from "lucide-react"
@@ -23,6 +24,7 @@ import {
 import { SiteFooter } from "@/components/marketing/site-footer"
 import { SiteHeader } from "@/components/marketing/site-header"
 import {
+  accountSafetyCopy,
   type DesktopScreenshot,
   activeLicenseOffer,
   desktopBatchModes,
@@ -408,6 +410,13 @@ function Privacy() {
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+        <div className="privacy-accounts">
+          <ShieldCheck aria-hidden="true" />
+          <div>
+            <h3>{accountSafetyCopy.title}</h3>
+            <p>{accountSafetyCopy.body}</p>
           </div>
         </div>
         <p className="privacy-note">

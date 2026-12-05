@@ -11,6 +11,8 @@
 
 - Sell the one-time Desktop License (Founding and Regular) across the homepage, `/pricing`, `/tools`, guides, and FAQ instead of VIP and VVIP web plans.
 - Mark Movie Recap and Voice Cloning as available in the Desktop App and the other tools as coming soon.
+- Lead the homepage product section with icon-led Desktop App benefits and show the 3 recap steps in an app window.
+- Explain on the homepage, `/desktop`, and FAQ that the Desktop App never needs or touches ChatGPT, Gemini, or Google accounts.
 
 ### Removed
 

@@ -67,7 +67,7 @@ export const activeLicenseOffer = licenseOffers[activeLicenseTier]
 
 export const foundingSeatLimit = 20
 
-export const foundingSeatsTaken = 0
+export const foundingSeatsTaken = 4
 
 export const desktopReleaseAt: string | null = "2026-12-12T00:00:00Z"
 
@@ -343,6 +343,12 @@ export const tools: Tool[] = [
   },
 ]
 
+export const accountSafetyCopy = {
+  title: "ChatGPT နဲ့ Gemini အကောင့်တွေ မလိုပါ။ သင့်အကောင့်တွေကို လုံးဝမထိပါ။",
+  body: "Script ရေးတာကအစ အားလုံးကို App ထဲမှာတင် ကိုယ့်ကွန်ပျူတာထဲမှာပဲ အလုပ်လုပ်ပါတယ်။ သင့်ရဲ့ ChatGPT၊ Gemini ဒါမှမဟုတ် Google အကောင့်တွေကို Login ဝင်ခိုင်းတာ၊ ဝင်ရောက်ထိန်းချုပ်တာမျိုး လုံးဝမလုပ်ပါဘူး။ ဒါကြောင့် အကောင့်အပိတ်ခံရမှာ (Account Ban) စိတ်ပူစရာ မလိုပါဘူး။",
+  question: "ChatGPT ဒါမှမဟုတ် Gemini အကောင့် ရှိဖို့လိုလား။",
+} as const
+
 export const faqs: FAQItem[] = [
   {
     question: "Desktop App ဝယ်ပြီး ဘယ်လိုစတင်ရမလဲ?",
@@ -363,6 +369,10 @@ export const faqs: FAQItem[] = [
     question: "Phone နဲ့ သုံးလို့ရလား?",
     answer:
       "မရပါ။ Desktop App ကို Mac (Apple Silicon သို့မဟုတ် Intel) နဲ့ Windows 10/11 64-bit ကွန်ပျူတာမှာ install လုပ်ပြီး သုံးရပါတယ်။ Windows မှာ graphics memory 8 GB ရှိတဲ့ GPU လိုပါတယ်။",
+  },
+  {
+    question: accountSafetyCopy.question,
+    answer: accountSafetyCopy.body,
   },
   {
     question: "အင်တာနက် လိုလား?",
@@ -735,6 +745,11 @@ export const desktopBenefits = [
     title: "Credit မကုန်ပါ",
     description:
       "Recap တိုင်း ကိုယ့်စက်ပေါ်မှာ run တာမို့ ကားတစ်ကားချင်းစီအတွက် credit မနှုတ်ပါ။",
+  },
+  {
+    title: "ChatGPT နဲ့ Gemini အကောင့်တွေ မလိုပါ",
+    description:
+      "သင့်အကောင့်တွေကို Login ဝင်ခိုင်းတာ၊ ထိန်းချုပ်တာ လုံးဝမလုပ်ပါ။ Account Ban စိတ်ပူစရာ မလိုပါဘူး။",
   },
   {
     title: "ရုပ်ရှင်က ကိုယ့်စက်ထဲမှာပဲ",

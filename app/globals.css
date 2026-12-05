@@ -3715,15 +3715,6 @@
   @media (prefers-reduced-motion: reduce) { .story-preview__image { transform: scale(1.04); transition: none; } .story-preview__rail button { transition: none; } .hero-section--compact .hero-section__stage::before { transform: none; transition: none; } }
 }
 
-@layer components {
-  .comparison-benefits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 3rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); }
-  .comparison-benefits > div { border-top: 1px solid var(--border); padding-top: 1.25rem; }
-  .comparison-benefits h3 { margin: 0 0 .65rem; font-size: 1.1rem; line-height: 1.6; }
-  .comparison-benefits p { margin: 0; color: var(--muted-foreground); line-height: 1.85; }
-  @media (max-width: 52rem) {
-    .comparison-benefits { grid-template-columns: 1fr; gap: 1.5rem; }
-  }
-}
 
 @layer components {
   .desktop-page {
@@ -4322,6 +4313,37 @@
     color: var(--brand-muted);
   }
 
+  .privacy-accounts {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem) clamp(1.5rem, 4vw, 2.75rem);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--brand-teal-soft);
+  }
+
+  .privacy-accounts svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--brand-teal);
+  }
+
+  .privacy-accounts h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    line-height: 1.6;
+  }
+
+  .privacy-accounts p {
+    max-width: 52rem;
+    margin: 0.5rem 0 0;
+    color: var(--brand-muted);
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
   .privacy-note {
     max-width: 44rem;
     margin: 1.5rem 0 0;
@@ -4664,8 +4686,157 @@
     line-height: 1.6;
   }
 
-  .desktop-benefits {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .product-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+    align-items: end;
+  }
+
+  .product-overview .section-heading {
+    margin-bottom: 2.25rem;
+  }
+
+  .product-benefits {
+    display: grid;
+    gap: 1.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .product-benefits li {
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+    gap: 1.1rem;
+    align-items: start;
+  }
+
+  .product-benefits__icon {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 0.95rem;
+    background: var(--brand-teal-soft);
+    color: var(--brand-teal);
+  }
+
+  .product-benefits__icon svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .product-benefits h3 {
+    margin: 0.1rem 0 0.25rem;
+    font-size: clamp(1.15rem, 1.6vw, 1.3rem);
+    line-height: 1.55;
+  }
+
+  .product-benefits p {
+    margin: 0;
+    color: var(--brand-muted);
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  .product-window {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+  }
+
+  .product-window__bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.6rem 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .product-window__dots {
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  .product-window__title {
+    margin: 0;
+    color: var(--brand-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  .product-window__dots i {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--border);
+  }
+
+  .product-window__steps {
+    position: relative;
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 1.25rem 1.25rem 1.4rem;
+    list-style: none;
+  }
+
+  .product-window__steps::before {
+    content: "";
+    position: absolute;
+    top: 2.25rem;
+    bottom: 2.75rem;
+    left: calc(1.25rem + 0.875rem);
+    width: 1px;
+    background: var(--border);
+  }
+
+  .product-window__steps li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    gap: 0.85rem;
+    align-items: start;
+  }
+
+  .product-window__step-icon {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1px solid color-mix(in oklab, var(--brand-teal) 45%, transparent);
+    border-radius: 999px;
+    background: var(--brand-teal-soft);
+    color: var(--brand-teal);
+  }
+
+  .product-window__step-icon svg {
+    width: 0.85rem;
+    height: 0.85rem;
+  }
+
+  .product-window__step-number {
+    color: var(--brand-muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .product-window__steps h4 {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .product-window__steps p {
+    margin: 0.15rem 0 0;
+    color: var(--brand-muted);
+    font-size: 0.8rem;
+    line-height: 1.7;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -4690,9 +4861,9 @@
     }
   }
 
-  @media (max-width: 70rem) {
-    .desktop-benefits {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  @media (max-width: 52rem) {
+    .product-overview {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
@@ -4741,8 +4912,7 @@
 
   @media (max-width: 38rem) {
     .license-grid,
-    .folder-window__files,
-    .desktop-benefits {
+    .folder-window__files {
       grid-template-columns: minmax(0, 1fr);
     }
 
