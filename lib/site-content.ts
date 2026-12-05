@@ -50,20 +50,33 @@ export const licenseOffers = z
       name: "Founding License",
       price: "250,000",
       priceValue: 250000,
-      terms: "ပထမဆုံး creator ၂၀ ယောက် · ၇ ရက်အတွင်းသာ",
+      terms: "Pre-order · ပထမဆုံး creator ၂၀ ယောက် · Release date မတိုင်ခင်အထိ",
     },
     regular: {
       tier: "regular",
       name: "Regular License",
       price: "300,000",
       priceValue: 300000,
-      terms: "Founding batch ပြီးရင်",
+      terms: "Release date ကစပြီး",
     },
   })
 
 export const activeLicenseTier: LicenseTier = "founding"
 
 export const activeLicenseOffer = licenseOffers[activeLicenseTier]
+
+export const foundingSeatLimit = 20
+
+export const foundingSeatsTaken = 0
+
+export const desktopReleaseAt: string | null = "2026-12-12T00:00:00Z"
+
+export const desktopReleaseLabel = "12 Dec 2026"
+
+export const preOrderDeliveryNote =
+  activeLicenseTier === "founding"
+    ? ` Pre-order ဝယ်ထားရင် key နဲ့ installer ကို release date (${desktopReleaseLabel}) မှာ account ထဲ ရပါမယ်။`
+    : ""
 
 export const licenseMachineLimit = 2
 
@@ -334,7 +347,7 @@ export const faqs: FAQItem[] = [
   {
     question: "Desktop App ဝယ်ပြီး ဘယ်လိုစတင်ရမလဲ?",
     answer:
-      "app.oneclickai.studio မှာ Gmail နဲ့ account ဖွင့်ပြီး Desktop License ကို KBZPay နဲ့ ဝယ်ပါ။ Support က approve လုပ်ပြီးရင် license key နဲ့ Mac/Windows installer ကို account ထဲမှာ ရပါမယ်။ App ကို install လုပ်ပြီး key ထည့်ရင် စသုံးနိုင်ပါပြီ။",
+      `app.oneclickai.studio မှာ Gmail နဲ့ account ဖွင့်ပြီး Desktop License ကို KBZPay နဲ့ ဝယ်ပါ။ Support က approve လုပ်ပြီးရင် license key နဲ့ Mac/Windows installer ကို account ထဲမှာ ရပါမယ်။ App ကို install လုပ်ပြီး key ထည့်ရင် စသုံးနိုင်ပါပြီ။${preOrderDeliveryNote}`,
   },
   {
     question: "Web app plan နဲ့ ဘာကွာလဲ?",
@@ -648,7 +661,7 @@ export const howToBuySteps = [
     number: "04",
     title: "Approve ရရင် Key နဲ့ App ကို ယူပါ",
     description:
-      "Payment screenshot တင်ပြီး Support က approve လုပ်ပေးရင် license key နဲ့ macOS/Windows installer ကို account ထဲမှာ ရပါမယ်။",
+      `Payment screenshot တင်ပြီး Support က approve လုပ်ပေးရင် license key နဲ့ macOS/Windows installer ကို account ထဲမှာ ရပါမယ်။${preOrderDeliveryNote}`,
   },
 ] as const
 
@@ -838,7 +851,7 @@ export const desktopSystemRequirements: SystemRequirement[] = [
 const licenseClosingCopy: Record<LicenseTier, { title: string; description: string }> = {
   founding: {
     title: "Founding batch မှာ နေရာ ၂၀ ပဲ ရှိပါတယ်",
-    description: `${licenseOffers.founding.price} MMK နဲ့ ၇ ရက်အတွင်းသာ။ ပြီးရင် ${licenseOffers.regular.price} MMK ပါ။ app.oneclickai.studio မှာ ဝယ်ပြီး key နဲ့ installer ကို account ထဲမှာ ယူပါ။`,
+    description: `Pre-order ဈေး ${licenseOffers.founding.price} MMK က release date မတိုင်ခင်အထိပါ။ Release ပြီးရင် ${licenseOffers.regular.price} MMK ပါ။ app.oneclickai.studio မှာ ဝယ်ပါ။ Key နဲ့ installer ကို release date (${desktopReleaseLabel}) မှာ account ထဲ ရပါမယ်။`,
   },
   regular: {
     title: "Movie Recap ကို ကိုယ့်စက်ပေါ်မှာ စထုတ်ပါ",

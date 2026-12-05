@@ -1,7 +1,12 @@
 import { ArrowRight, BadgeCheck, HardDrive, ShieldCheck } from "lucide-react"
 import Image from "next/image"
+import type { CSSProperties } from "react"
 
 import { CopyAppLink } from "@/components/marketing/copy-app-link"
+import {
+  FoundingCountdown,
+  ReleaseDate,
+} from "@/components/marketing/founding-counter"
 import { HeroWorkspace } from "@/components/marketing/hero-workspace"
 import {
   ActionLink,
@@ -18,6 +23,11 @@ import {
   activeLicenseTier,
   desktopBenefits,
   desktopPlatformsNote,
+  desktopReleaseAt,
+  desktopReleaseLabel,
+  preOrderDeliveryNote,
+  foundingSeatLimit,
+  foundingSeatsTaken,
   desktopSteps,
   faqs,
   getLicenseCtaHref,
@@ -94,6 +104,28 @@ function StructuredData() {
   )
 }
 
+function SeatMeter() {
+  const seatsLeft = Math.max(foundingSeatLimit - foundingSeatsTaken, 0)
+  const seats = Array.from({ length: foundingSeatLimit }, (_, index) => index < foundingSeatsTaken)
+
+  return (
+    <>
+      <span
+        className="seat-meter"
+        aria-hidden="true"
+        style={{ "--seat-count": foundingSeatLimit } as CSSProperties}
+      >
+        {seats.map((taken, index) => (
+          <i className={taken ? "is-taken" : undefined} key={index} />
+        ))}
+      </span>
+      <span>
+        <strong>{seatsLeft}</strong> / {foundingSeatLimit} နေရာ ကျန်ပါတယ်
+      </span>
+    </>
+  )
+}
+
 function FoundingOffer() {
   if (activeLicenseTier !== "founding") {
     return null
@@ -103,21 +135,42 @@ function FoundingOffer() {
 
   return (
     <section className="site-shell offer-strip" aria-labelledby="offer-title">
-      <div className="offer-strip__copy">
-        <h2 id="offer-title">
-          ပထမဆုံး creator ၂၀ ယောက်အတွက် {licenseOffers.founding.price} MMK
-        </h2>
-        <p>
-          ၇ ရက်အတွင်းသာ ရပါမယ်။ ပြီးရင် {licenseOffers.regular.price} MMK
-          ဖြစ်ပါမယ်။ တစ်ခါဝယ်ရုံပါ။ Major version တစ်ခုလုံးရဲ့ update အားလုံး
-          ပါဝင်ပါတယ်။
+      <div className="offer-strip__price">
+        <h2 id="offer-title">{licenseOffers.founding.name}</h2>
+        <p className="offer-strip__amount">
+          {licenseOffers.founding.price}
+          <span>MMK</span>
         </p>
+        <p className="offer-strip__regular">
+          ပုံမှန်ဈေး <del>{licenseOffers.regular.price} MMK</del>
+        </p>
+        {desktopReleaseAt ? (
+          <p className="offer-strip__release">
+            Release date{" "}
+            <ReleaseDate
+              fallbackLabel={desktopReleaseLabel}
+              releaseAt={desktopReleaseAt}
+            />
+          </p>
+        ) : null}
       </div>
+      <ul className="offer-strip__terms">
+        <li className="offer-strip__seats">
+          <SeatMeter />
+        </li>
+        <li>
+          {desktopReleaseAt ? (
+            <FoundingCountdown releaseAt={desktopReleaseAt} />
+          ) : (
+            "Release date မတိုင်ခင်အထိသာ"
+          )}
+        </li>
+        <li>တစ်ခါဝယ်ရုံ၊ major version update အားလုံး ပါဝင်</li>
+      </ul>
       <ActionLink
         analyticsLocation="home_offer"
         external={href.startsWith("http")}
         href={href}
-        variant="light"
       >
         {licenseCtaLabel}
         <ArrowRight aria-hidden="true" />
@@ -258,7 +311,7 @@ export function LandingPage() {
           <div className="site-shell" id="reliability">
             <SectionHeading
               title="License ဝယ်ပြီး စတင်ရန်"
-              description="App မှာ Desktop License ရွေးပြီး KBZPay နဲ့ ငွေလွှဲပါ။ Support က approve လုပ်ပြီးရင် key နဲ့ installer ကို account ထဲမှာ ရပါမယ်။"
+              description={`App မှာ Desktop License ရွေးပြီး KBZPay နဲ့ ငွေလွှဲပါ။ Support က approve လုပ်ပြီးရင် key နဲ့ installer ကို account ထဲမှာ ရပါမယ်။${preOrderDeliveryNote}`}
             />
             <ol className="how-to-buy-steps">
               {howToBuySteps.map((step) => (
