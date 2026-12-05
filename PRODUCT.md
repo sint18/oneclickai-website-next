@@ -8,44 +8,47 @@ web
 
 ## Users
 
-Myanmar creators who already make, or are about to start, Burmese movie-recap and short-form content. On the marketing site they compare VIP and VVIP before they pay in the app. They choose the plan first. Monthly or 3 months is the second choice.
+Myanmar creators who already make, or are about to start, Burmese movie-recap and short-form content. On the marketing site they decide whether the One Click AI Desktop app is worth a one-time license, check that their Mac or PC can run it, and then buy in the web app.
 
 ## Product Purpose
 
-One Click AI is a Burmese-first suite of AI-assisted content tools. The lead workflow is Movie Recap: a creator uploads a source video and gets a recap with Burmese narration, timed subtitles, and an SRT download. The marketing site explains the tools and the plans. Purchase and generation happen in the app. Success is a creator who understands the plan difference and continues into the app to pay.
+One Click AI Desktop runs Movie Recap on the creator's own Mac or Windows computer. A creator drops in a film or pastes a link, picks the voice, subtitles, and video settings against a live preview, and gets a recap video with Burmese or English narration and an SRT file. Batches of videos can run as separate recaps or one combined recap. The marketing site explains the app, the license, and the system requirements. Purchase, license keys, and installers live at app.oneclickai.studio. Success is a creator who understands the license and continues into the app to buy it.
 
 ## Positioning
 
-One suite for Myanmar creators, led by a Burmese movie-recap workflow, sold as two credit plans rather than as a generic video editor. VIP is for someone starting a regular posting habit. VVIP is for someone running Movie Recap seriously, needing more output, priority processing, and the VVIP-only tools.
+A Burmese-first recap studio that runs locally and is bought once. It needs no credits, no monthly fee, and no upload of the film, and it never asks for or touches the creator's ChatGPT, Gemini, or Google accounts. Movie Recap and Voice Cloning are available in the Desktop App. The other tools are marked coming soon. VIP and VVIP web plans are no longer sold.
 
 ## Operating Context
 
-Creators read the marketing site, then buy at app.oneclickai.studio with KBZPay. Support is Messenger and Telegram. Each plan has a monthly price and a 3-month price. The offer the business wants them to take is VVIP for 3 months. Offer labels are Burmese. The same numbers stay in MMK.
+Creators read the marketing site, then sign in at app.oneclickai.studio with Gmail and pay with KBZPay. Support approves the payment, and the license key and Mac/Windows installers appear in the account. Pre-orders receive them on the release date. Support is Messenger and Telegram. Licenses are not refunded, so the site points buyers to the system requirements before they pay.
 
 ## Capabilities and Constraints
 
 Published commercial facts, with one source in `lib/site-content.ts`:
 
-- VIP monthly: 35,000 MMK, 90 credits, about 15 two-minute videos, normal processing.
-- VIP for 3 months: 99,000 MMK, 270 credits, save 6,000 MMK.
-- VVIP monthly: 59,000 MMK, 240 credits, about 40 two-minute videos, priority processing.
-- VVIP for 3 months: 165,000 MMK, 720 credits, save 12,000 MMK.
-- Three-month credits are monthly credits times 3. Three-month prices are below three times the monthly price by the stated savings.
+- Founding License: 250,000 MMK, pre-order, first 20 creators, until the release date.
+- Regular License: 300,000 MMK, from the release date (12 Dec 2026).
+- `activeLicenseTier` selects which offer the site shows. Switch it to `regular` on release day.
+- `foundingSeatsTaken` drives the seats-left meter. Update it after each founding sale.
+- One license covers up to 2 computers and every update of the purchased major version. The next major version is a discounted upgrade.
+- No credits and no limit on the number of recaps.
+- About 50 more voices are coming and will be included free. Treat this as coming, not shipped.
+- System requirements live in `desktopSystemRequirements`. Windows needs a GPU with 8 GB of graphics memory; Windows on ARM is not supported.
 
-Do not show ATS Pro source minutes. Do not restore the removed “2× credits” claim. The feature comparison (processing, included tools, upcoming Knowledge Video) stays available. Credit rates are explained on `/credit`, not invented on the pricing page. The site font renders a tilde like a minus, so estimates stay plain numbers. Light and dark themes both ship. Plan buttons are tracked as `pricing_vip` and `pricing_vvip`.
+The `/desktop` app screens are built from site tokens so they follow light and dark themes. They mirror the real Desktop App layouts but use fictional films (The Last Harbor, Night Train, Red Lantern). Never show real film titles. The site font renders a tilde like a minus, so estimates stay plain numbers. CTA and outbound clicks are tracked as `cta_clicked` and `outbound_click`.
 
 ## Brand Commitments
 
-The product name is One Click AI. The company is AI Code Lab. Voice is Burmese-first. Plan names, tool names, credits, and MMK stay in the form already published. Offer labels on the pricing page are Burmese, with the same numbers.
+The product name is One Click AI, and the app is One Click AI Desktop. The company is AI Code Lab. Voice is Burmese-first. License names, tool names, and MMK figures stay in the form already published. Never name competitors.
 
 ## Evidence on Hand
 
-Prices, credits, savings, tool access, and comparison rows live in `lib/site-content.ts`. There are no customer testimonials, benchmarks, or press quotes to use. Do not invent any.
+Prices, seats, license terms, tool availability, and system requirements live in `lib/site-content.ts`. There are no customer testimonials, benchmarks, or press quotes to use. Do not invent any.
 
 ## Product Principles
 
-- Choose the plan before the term.
-- Recommend VVIP for 3 months without hiding the other three offers.
-- Say commercial facts in Burmese labels and exact MMK figures.
-- Keep one source for prices and credits so a term cannot drift from its monthly plan.
-- Do not add a capacity claim the product owner has rejected.
+- Sell one license, bought once, with the price and its deadline stated plainly.
+- Show the founding offer's real limits: seats left and the release date.
+- Make local processing and account safety concrete, not a slogan.
+- Put system requirements before purchase, because licenses are not refunded.
+- Keep one source for prices and license facts so copy cannot drift.
