@@ -67,7 +67,7 @@ export const activeLicenseOffer = licenseOffers[activeLicenseTier]
 
 export const foundingSeatLimit = 20
 
-export const foundingSeatsTaken = 17
+export const foundingSeatsTaken = 19
 
 export const desktopReleaseAt: string | null = "2026-12-12T00:00:00Z"
 
