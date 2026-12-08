@@ -23,6 +23,8 @@ import {
   type SupportChannel,
   type Tool,
   activeLicenseTier,
+  foundingSoldOut,
+  regularPreOrderViaSupport,
   getLicenseCtaHref,
   getSupportUrl,
   licenseCtaLabel,
@@ -230,7 +232,9 @@ export function LicenseCard({ offer }: { offer: LicenseOffer }) {
       <div className="license-card__topline">
         <span className="license-card__name">{offer.name}</span>
         {isActive ? (
-          <span className="license-card__badge">အခု ဝယ်နိုင်ပါတယ်</span>
+          <span className="license-card__badge">{regularPreOrderViaSupport ? "Pre-order" : "အခု ဝယ်နိုင်ပါတယ်"}</span>
+        ) : offer.tier === "founding" && foundingSoldOut ? (
+          <span className="license-card__badge">Sold Out</span>
         ) : null}
       </div>
       <p className="license-card__price">
