@@ -36,7 +36,8 @@ import {
   desktopPlatformsNote,
   desktopReleaseAt,
   desktopReleaseLabel,
-  preOrderDeliveryNote,
+  desktopDeliveryLabel,
+  foundingSoldOut,
   foundingSeatLimit,
   foundingSeatsTaken,
   desktopSteps,
@@ -44,7 +45,9 @@ import {
   getLicenseCtaHref,
   howToBuySteps,
   licenseCtaLabel,
+  licensePurchaseInstructions,
   licenseOffers,
+  regularPreOrderViaSupport,
   siteConfig,
   tools,
 } from "@/lib/site-content"
@@ -141,6 +144,27 @@ function SeatMeter() {
 }
 
 function FoundingOffer() {
+  if (foundingSoldOut && regularPreOrderViaSupport) {
+    const href = getLicenseCtaHref()
+    return (
+      <section className="site-shell offer-strip" aria-labelledby="offer-title">
+        <div className="offer-strip__price">
+          <h2 id="offer-title">Founding License Sold Out</h2>
+          <p className="offer-strip__amount">{licenseOffers.regular.price}<span>MMK</span></p>
+          <p className="offer-strip__regular">Regular License Pre-order</p>
+        </div>
+        <ul className="offer-strip__terms">
+          <li>Founding License နေရာ ၂၀ လုံး ပြည့်သွားပါပြီ။</li>
+          <li>Key နဲ့ installer ကို {desktopDeliveryLabel} မှာ account ထဲ ရပါမယ်။</li>
+        </ul>
+        <ActionLink analyticsLocation="home_offer" external={href.startsWith("http")} href={href}>
+          {licenseCtaLabel}
+          <ArrowRight aria-hidden="true" />
+        </ActionLink>
+      </section>
+    )
+  }
+
   if (activeLicenseTier !== "founding") {
     return null
   }
@@ -360,7 +384,7 @@ export function LandingPage() {
           <div className="site-shell" id="reliability">
             <SectionHeading
               title="License ဝယ်ပြီး စတင်ရန်"
-              description={`App မှာ Desktop License ရွေးပြီး KBZPay နဲ့ ငွေလွှဲပါ။ Support က approve လုပ်ပြီးရင် key နဲ့ installer ကို account ထဲမှာ ရပါမယ်။${preOrderDeliveryNote}`}
+              description={licensePurchaseInstructions}
             />
             <ol className="how-to-buy-steps">
               {howToBuySteps.map((step) => (
@@ -378,7 +402,7 @@ export function LandingPage() {
                 external
                 href={licenseHref}
               >
-                App မှာ License ဝယ်ရန်
+                {licenseCtaLabel}
                 <ArrowRight aria-hidden="true" />
               </ActionLink>
               <div className="how-to-buy-actions__support">

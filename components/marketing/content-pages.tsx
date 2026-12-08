@@ -41,6 +41,8 @@ import {
   licenseCtaLabel,
   licenseIncludes,
   licenseOffers,
+  foundingSoldOut,
+  regularPreOrderViaSupport,
   tools,
 } from "@/lib/site-content"
 import { cn } from "@/lib/utils"
@@ -465,6 +467,11 @@ export function PricingPage() {
           name: offer.name,
           price: String(offer.priceValue),
           priceCurrency: "MMK",
+          availability: offer.tier === "founding" && foundingSoldOut
+            ? "https://schema.org/SoldOut"
+            : offer.tier === "regular" && regularPreOrderViaSupport
+              ? "https://schema.org/PreOrder"
+              : "https://schema.org/InStock",
         })),
       }}
     >
