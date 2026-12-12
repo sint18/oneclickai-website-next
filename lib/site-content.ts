@@ -893,7 +893,7 @@ export type SystemRequirement = {
 export const desktopSystemRequirements: SystemRequirement[] = [
   {
     label: "OS",
-    mac: "macOS 11 Big Sur နဲ့ အထက်",
+    mac: "macOS 13.4 Ventura နဲ့ အထက်",
     windows: "Windows 10 (22H2) သို့မဟုတ် Windows 11, 64-bit။ Windows on ARM မရပါ။",
   },
   {
