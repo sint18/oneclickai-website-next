@@ -28,7 +28,6 @@ import { SiteFooter } from "@/components/marketing/site-footer"
 import { SiteHeader } from "@/components/marketing/site-header"
 import {
   accountSafetyCopy,
-  activeLicenseOffer,
   desktopBatchModes,
   desktopDemoLabel,
   desktopFinishPoints,
@@ -44,7 +43,7 @@ import {
   getLicenseCtaHref,
   licenseCtaLabel,
   licenseIncludes,
-  licenseOffers,
+  licenseOffer,
   narrationStateLabels,
   siteConfig,
 } from "@/lib/site-content"
@@ -108,7 +107,7 @@ function LicenseCta() {
       href={href}
     >
       {licenseCtaLabel}
-      <span className="desktop-cta__price">{activeLicenseOffer.price} MMK</span>
+      <span className="desktop-cta__price">{licenseOffer.price} MMK</span>
       <ArrowRight aria-hidden="true" />
     </ActionLink>
   )
@@ -152,7 +151,7 @@ function Hero() {
               System requirements ကြည့်ရန်
             </ActionLink>
           </div>
-          <p className="desktop-hero__seats">{activeLicenseOffer.terms}</p>
+          <p className="desktop-hero__terms">{licenseOffer.terms}</p>
         </div>
         <div className="desktop-hero__stage">
           <AppWindow className="desktop-hero__window" title="One Click AI">
@@ -411,9 +410,7 @@ function License() {
         />
         <div className="license-layout">
           <div className="license-grid">
-            {Object.values(licenseOffers).map((offer) => (
-              <LicenseCard key={offer.tier} offer={offer} />
-            ))}
+            <LicenseCard offer={licenseOffer} />
           </div>
           <div className="license-includes">
             <h3>License တိုင်းမှာ ပါဝင်တာ</h3>
@@ -494,8 +491,8 @@ function StructuredData() {
     url: `${siteConfig.siteUrl}/desktop`,
     offers: {
       "@type": "Offer",
-      name: activeLicenseOffer.name,
-      price: String(activeLicenseOffer.priceValue),
+      name: licenseOffer.name,
+      price: String(licenseOffer.priceValue),
       priceCurrency: "MMK",
     },
   }

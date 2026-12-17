@@ -10,7 +10,7 @@ Lines marked `[NEED: …]` are facts I don't have. Lines marked `[CONFIRM]` are 
 
 - Nav: Product · **Desktop App** · Tools · Guide · Pricing · FAQ
 - Header CTA: `Desktop App ဝယ်ရန်` → app.oneclickai.studio
-- `/pricing`: VIP/VVIP plans are replaced by the desktop license (founding and regular).
+- `/pricing`: VIP/VVIP plans are replaced by one Desktop License.
 - `/credit`: desktop recaps don't use credits. Proposal: redirect `/credit` to `/pricing`. `[CONFIRM]`
 - `/tools`: the tool list stays with new copy. Movie Recap is marked **Desktop App မှာ ပါပြီ**. The other tools are marked **Desktop App မှာ မကြာမီ** `[CONFIRM which 2–3 tools are coming; I'll mark only those]`.
 - Structured data: `SoftwareApplication`, operatingSystem `macOS, Windows`, offer 300,000 MMK.
@@ -24,7 +24,7 @@ Lines marked `[NEED: …]` are facts I don't have. Lines marked `[CONFIRM]` are 
 
 **Sub:** ရုပ်ရှင်ဖိုင် ထည့်လိုက်ရုံနဲ့ မြန်မာ narration၊ အသံ၊ စာတန်းထိုးပါတဲ့ recap video ရပါမယ်။ Credit မကုန်၊ လစဉ်ကြေး မရှိ၊ ရုပ်ရှင်ကို ဘယ်ကိုမှ upload မတင်ရပါ။
 
-**Primary CTA:** Founding License ယူရန် · 250,000 MMK
+**Primary CTA:** Desktop License ယူရန် · 300,000 MMK
 **Secondary CTA:** Desktop App အကြောင်း ကြည့်ရန်
 **Note:** macOS နဲ့ Windows · တစ်ခါဝယ်ရုံ · စက် ၂ လုံးအထိ
 
@@ -33,11 +33,10 @@ Alternatives for H1:
 - B: Movie Recap ကို credit မကုန်ဘဲ ကိုယ့်စက်နဲ့ ထုတ်ပါ။ Leads with cost. Stronger for existing VVIP users who watched credits run out.
 - C: ရုပ်ရှင်တစ်ကား ထည့်ပါ။ မြန်မာအသံ recap တစ်ပုဒ် ယူသွားပါ။ The most concrete; doesn't say "desktop" until the sub.
 
-### Founding offer strip (replaces "How to buy" position, higher on page)
-**Eyebrow:** Founding batch
-**Heading:** ပထမဆုံး creator ၂၀ ယောက်အတွက် 250,000 MMK
-**Body:** ၇ ရက်အတွင်းသာ ရပါမယ်။ ပြီးရင် 300,000 MMK ဖြစ်ပါမယ်။ တစ်ခါဝယ်ရုံပါ။ Major version တစ်ခုလုံးရဲ့ update အားလုံး ပါဝင်ပါတယ်။
-**CTA:** Founding License ယူရန်
+### Offer strip (replaces "How to buy" position, higher on page)
+**Heading:** Desktop License · 300,000 MMK
+**Body:** တစ်ခါဝယ်ရုံပါ။ Major version တစ်ခုလုံးရဲ့ update အားလုံး ပါဝင်ပါတယ်။
+**CTA:** Desktop License ယူရန်
 
 ### What it does (3 steps, replaces the current 3-step section)
 01 **ရုပ်ရှင်ကို ရွေးပါ** — ဖိုင်ကို ဆွဲထည့်ပါ၊ ဒါမှမဟုတ် link ကို paste လုပ်ပါ။ တစ်ကားထက်ပိုလည်း တစ်ခါတည်း ထည့်နိုင်ပါတယ်။
@@ -80,7 +79,7 @@ The four stat items stay. "VVIP creator" becomes "creator". The Smart Recap comp
 ### Hero
 **H1:** One Click AI Desktop
 **Sub:** Movie Recap ကို ကိုယ့် Mac သို့မဟုတ် Windows ပေါ်မှာ run ပါ။ ရုပ်ရှင်ထည့်၊ အသံရွေး၊ မြန်မာ narration နဲ့ စာတန်းထိုးပါတဲ့ recap ကို ယူပါ။
-**CTA:** Founding License ယူရန် · 250,000 MMK
+**CTA:** Desktop License ယူရန် · 300,000 MMK
 **Secondary:** System requirements ကြည့်ရန်
 **Visual:** your app screenshot (main window with the Running screen)
 
@@ -128,16 +127,15 @@ Support လိုရင် "Save a report for support…" က log file ကို
 
 ### License and price
 **H2:** တစ်ခါဝယ်ရုံ။ လစဉ်ကြေး မရှိပါ။
-Two price cards:
-- **Founding** — 250,000 MMK · ပထမဆုံး creator ၂၀ ယောက် · ၇ ရက်အတွင်းသာ · [badge: Founding batch]
-- **Regular** — 300,000 MMK · Founding batch ပြီးရင်
-Both include:
+One price card:
+- **Desktop License** — 300,000 MMK
+It includes:
 - Lifetime license — ဝယ်ထားတဲ့ major version ရဲ့ update အားလုံး အခမဲ့
 - နောက် major version ကို လျှော့ဈေးနဲ့ upgrade လုပ်နိုင်ပါတယ်
 - စက် ၂ လုံးအထိ · App ထဲ ဒါမှမဟုတ် web account ကနေ စက်ပြောင်းနိုင်ပါတယ်
 - Credit မလို · Recap အရေအတွက် ကန့်သတ်ချက် မရှိ `[CONFIRM: no recap cap in the doc]`
 - မကြာမီ: အသံ ၅၀ ခန့် နဲ့ ကိုယ့်အသံ clone လုပ်တဲ့ feature — license ထဲမှာ အခမဲ့ပါဝင်ပါမယ်
-**CTA:** Founding License ယူရန်
+**CTA:** Desktop License ယူရန်
 
 ### System requirements
 | | Mac | Windows |
@@ -159,9 +157,9 @@ Both include:
 - **Copyright နဲ့ monetization ကို အာမခံလား?** — existing answer, unchanged.
 
 ### Final CTA
-**H2:** Founding batch မှာ နေရာ ၂၀ ပဲ ရှိပါတယ်
-**Body:** 250,000 MMK နဲ့ ၇ ရက်အတွင်းသာ။ ပြီးရင် 300,000 MMK ပါ။
-**CTA:** Founding License ယူရန် · Messenger / Telegram support links
+**H2:** Movie Recap ကို ကိုယ့်စက်ပေါ်မှာ စထုတ်ပါ
+**Body:** 300,000 MMK တစ်ခါဝယ်ရုံပါ။
+**CTA:** Desktop License ယူရန် · Messenger / Telegram support links
 
 ---
 

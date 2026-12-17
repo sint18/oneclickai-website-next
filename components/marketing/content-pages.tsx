@@ -40,9 +40,7 @@ import {
   desktopPlatformsNote,
   licenseCtaLabel,
   licenseIncludes,
-  licenseOffers,
-  foundingSoldOut,
-  regularPreOrderViaSupport,
+  licenseOffer,
   tools,
 } from "@/lib/site-content"
 import { cn } from "@/lib/utils"
@@ -448,8 +446,6 @@ export function ToolsIndexPage() {
 }
 
 export function PricingPage() {
-  const offers = Object.values(licenseOffers)
-
   return (
     <ContentPageFrame
       className="content-page--pricing"
@@ -462,24 +458,18 @@ export function PricingPage() {
         name: "One Click AI Desktop",
         applicationCategory: "MultimediaApplication",
         operatingSystem: "macOS, Windows",
-        offers: offers.map((offer) => ({
+        offers: {
           "@type": "Offer",
-          name: offer.name,
-          price: String(offer.priceValue),
+          name: licenseOffer.name,
+          price: String(licenseOffer.priceValue),
           priceCurrency: "MMK",
-          availability: offer.tier === "founding" && foundingSoldOut
-            ? "https://schema.org/SoldOut"
-            : offer.tier === "regular" && regularPreOrderViaSupport
-              ? "https://schema.org/PreOrder"
-              : "https://schema.org/InStock",
-        })),
+          availability: "https://schema.org/InStock",
+        },
       }}
     >
       <section className="content-page__section license-section">
         <div className="license-grid">
-          {offers.map((offer) => (
-            <LicenseCard key={offer.tier} offer={offer} />
-          ))}
+          <LicenseCard offer={licenseOffer} />
         </div>
         <div className="license-includes">
           <h2>License တိုင်းမှာ ပါဝင်တာ</h2>

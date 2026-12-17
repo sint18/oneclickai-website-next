@@ -9,7 +9,7 @@ related_targets: []
 
 Scope: new route `/desktop`, product page for One Click AI Desktop. Mode: Persuade. Inherits the site's world (warm off-white ground, teal action colour, Walone type, rounded cards, near-black CTA band).
 
-Audience: Myanmar movie-recap creators, many of them current or former VIP/VVIP web customers. Job: understand that Movie Recap now runs on their own Mac or Windows PC for a one-time license, then buy the founding license at app.oneclickai.studio. Proof: real app screenshots (supplied later by the owner), the product's own behaviour, and the existing creator result on the home page. Constraints: no model names, no internal roadmap or issue links, no v1/v2 wording; "lifetime" means the major version you buy. Prices are 250,000 MMK founding (first 20, 7 days) and 300,000 MMK regular. Founding/regular switch is edited by hand.
+Audience: Myanmar movie-recap creators, many of them current or former VIP/VVIP web customers. Job: understand that Movie Recap now runs on their own Mac or Windows PC for a one-time license, then buy the Desktop License. Proof: real app screenshots (supplied later by the owner), the product's own behaviour, and the existing creator result on the home page. Constraints: no model names, no internal roadmap or issue links, no v1/v2 wording; "lifetime" means the major version you buy. The license is 300,000 MMK, bought once.
 
 ## Direction contract
 
@@ -19,7 +19,7 @@ OWN-WORLD: The site's off-white ground and teal, with macOS/Windows-neutral wind
 
 STORY: The visitor sees the app at work, sees finished files land in a folder they own, learns nothing leaves except license and update traffic, then sees one price paid once and buys.
 
-FIRST VIEWPORT: Left 5/12: eyebrow "Mac · Windows", H1, one-line sub, primary CTA "Founding License ယူရန်" with price, and a seat note (20 creators · 7 days). Right 7/12: a large app window (title bar + screenshot slot showing the Running screen) slightly overlapping the hero's bottom edge, with an output-file chip pair (film.mp4, film.srt) docked under its corner.
+FIRST VIEWPORT: Left 5/12: eyebrow "Mac · Windows", H1, one-line sub, primary CTA with the license price, and a short terms note. Right 7/12: a large app window (title bar + screenshot slot showing the Running screen) slightly overlapping the hero's bottom edge, with an output-file chip pair (film.mp4, film.srt) docked under its corner.
 
 FORM: "Your machine", position 5 on my ordered list, dealt lead. seed:903f0bc899547043
 

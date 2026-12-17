@@ -22,9 +22,6 @@ import {
   type LicenseOffer,
   type SupportChannel,
   type Tool,
-  activeLicenseTier,
-  foundingSoldOut,
-  regularPreOrderViaSupport,
   getLicenseCtaHref,
   getSupportUrl,
   licenseCtaLabel,
@@ -222,37 +219,30 @@ export function ToolCard({ tool }: { tool: Tool }) {
 }
 
 export function LicenseCard({ offer }: { offer: LicenseOffer }) {
-  const isActive = offer.tier === activeLicenseTier
   const href = getLicenseCtaHref()
 
   return (
-    <article
-      className={cn("license-card", isActive && "license-card--active")}
-    >
+    <article className="license-card license-card--active">
       <div className="license-card__topline">
         <span className="license-card__name">{offer.name}</span>
-        {isActive ? (
-          <span className="license-card__badge">{regularPreOrderViaSupport ? "Pre-order" : "အခု ဝယ်နိုင်ပါတယ်"}</span>
-        ) : offer.tier === "founding" && foundingSoldOut ? (
-          <span className="license-card__badge">Sold Out</span>
-        ) : null}
+        <span className="license-card__badge">
+          အခု ဝယ်နိုင်ပါတယ်
+        </span>
       </div>
       <p className="license-card__price">
         {offer.price}
         <span>MMK</span>
       </p>
       <p className="license-card__terms">{offer.terms}</p>
-      {isActive ? (
-        <ActionLink
-          analyticsLocation="pricing_license"
-          className="license-card__cta"
-          external={href.startsWith("http")}
-          href={href}
-        >
-          {licenseCtaLabel}
-          <ArrowRight aria-hidden="true" />
-        </ActionLink>
-      ) : null}
+      <ActionLink
+        analyticsLocation="pricing_license"
+        className="license-card__cta"
+        external={href.startsWith("http")}
+        href={href}
+      >
+        {licenseCtaLabel}
+        <ArrowRight aria-hidden="true" />
+      </ActionLink>
     </article>
   )
 }

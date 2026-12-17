@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.0.19] - 2026-12-17
+
+### Removed
+
+- Remove the Founding License offer, its sold-out notices, seats meter, and countdown from the homepage, `/pricing`, and `/desktop`.
+- Remove pre-order wording and Messenger pre-order routing now that One Click AI Desktop has launched. The 300,000 MMK Desktop License is bought directly at app.oneclickai.studio.
+
 ## [0.0.18] - 2026-12-05
 
 ### Fixed
