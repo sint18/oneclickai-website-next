@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.0.19] - 2026-12-17
+
 ### Removed
 
 - Remove the Founding License offer, its sold-out notices, seats meter, and countdown from the homepage, `/pricing`, and `/desktop`.
