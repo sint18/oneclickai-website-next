@@ -8,7 +8,7 @@ import {
   SupportLink,
 } from "@/components/marketing/marketing-ui"
 import {
-  activeLicenseClosingCopy,
+  licenseClosingCopy,
   getLicenseCtaHref,
   licenseCtaLabel,
   navigation,
@@ -21,8 +21,8 @@ export function SiteFooter() {
       <div className="site-shell">
         <div className="site-footer__cta">
           <div>
-            <h2>{activeLicenseClosingCopy.title}</h2>
-            <p>{activeLicenseClosingCopy.description}</p>
+            <h2>{licenseClosingCopy.title}</h2>
+            <p>{licenseClosingCopy.description}</p>
           </div>
           <div className="site-footer__support-links">
             <ActionLink

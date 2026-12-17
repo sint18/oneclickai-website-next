@@ -3783,7 +3783,7 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .desktop-hero__seats {
+  .desktop-hero__terms {
     margin: 1rem 0 0;
     color: var(--brand-muted);
     font-size: 0.88rem;
@@ -4972,7 +4972,7 @@
 
   .license-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 28rem);
     gap: 1rem;
   }
 
@@ -5136,158 +5136,6 @@
   .requirements-table__pending {
     color: var(--brand-muted);
     font-style: italic;
-  }
-
-  .offer-strip {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: clamp(1.5rem, 4vw, 3.5rem);
-    margin-block: clamp(2rem, 4vw, 3rem);
-    padding-block: clamp(1.5rem, 3vw, 2.25rem);
-  }
-
-  .offer-strip h2 {
-    margin: 0;
-    color: var(--brand-teal-deep);
-    font-size: 0.95rem;
-    font-weight: 700;
-    line-height: 1.6;
-  }
-
-  .dark .offer-strip h2 {
-    color: var(--brand-teal);
-  }
-
-  .offer-strip__amount {
-    display: flex;
-    align-items: baseline;
-    gap: 0.5rem;
-    margin: 0.15rem 0 0;
-    color: var(--foreground);
-    font-size: clamp(2.5rem, 5vw, 3.75rem);
-    font-variant-numeric: tabular-nums;
-    font-weight: 600;
-    letter-spacing: -0.04em;
-    line-height: 1.1;
-  }
-
-  .offer-strip__amount span {
-    color: var(--brand-muted);
-    font-size: 1rem;
-    font-weight: 500;
-    letter-spacing: 0;
-  }
-
-  .offer-strip__regular {
-    margin: 0.4rem 0 0;
-    color: var(--brand-muted);
-    font-size: 0.85rem;
-    line-height: 1.6;
-  }
-
-  .offer-strip__regular del {
-    font-variant-numeric: tabular-nums;
-    text-decoration-thickness: 1px;
-  }
-
-  .offer-strip__terms {
-    display: grid;
-    gap: 0.55rem;
-    margin: 0;
-    padding: 0 0 0 clamp(1.5rem, 4vw, 3.5rem);
-    border-left: 1px solid var(--border);
-    list-style: none;
-    color: var(--foreground);
-    font-size: 0.95rem;
-    line-height: 1.6;
-  }
-
-  .offer-strip__terms li {
-    display: flex;
-    gap: 0.75rem;
-    align-items: baseline;
-  }
-
-  .offer-strip__terms li::before {
-    flex: none;
-    width: 0.4rem;
-    height: 0.4rem;
-    border-radius: 999px;
-    background: var(--brand-teal);
-    content: "";
-    transform: translateY(-0.15rem);
-  }
-
-  .offer-strip .action-link {
-    flex: 0 0 auto;
-  }
-
-  .offer-strip__terms li.offer-strip__seats {
-    flex-wrap: wrap;
-    align-items: center;
-    row-gap: 0.4rem;
-  }
-
-  .offer-strip__terms li.offer-strip__seats::before {
-    content: none;
-  }
-
-  .offer-strip__seats strong {
-    color: var(--foreground);
-    font-variant-numeric: tabular-nums;
-    font-weight: 700;
-  }
-
-  .seat-meter {
-    display: inline-grid;
-    grid-template-columns: repeat(var(--seat-count), 0.45rem);
-    gap: 0.2rem;
-  }
-
-  .seat-meter i {
-    height: 0.9rem;
-    border-radius: 2px;
-    background: var(--brand-teal);
-  }
-
-  .seat-meter i.is-taken {
-    background: color-mix(in oklab, var(--brand-muted) 35%, transparent);
-  }
-
-  .founding-countdown {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.6rem;
-  }
-
-  .founding-countdown__clock {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.3rem;
-    color: var(--foreground);
-    font-variant-numeric: tabular-nums;
-    font-weight: 700;
-  }
-
-  .offer-strip__release {
-    margin: 0.15rem 0 0;
-    color: var(--foreground);
-    font-size: 0.85rem;
-    font-weight: 600;
-    line-height: 1.6;
-  }
-
-  .offer-strip__release time {
-    font-variant-numeric: tabular-nums;
-  }
-
-  .founding-countdown__clock small {
-    margin-right: 0.35rem;
-    color: var(--brand-muted);
-    font-size: 0.85em;
-    font-weight: 400;
   }
 
   .trust-strip__method {
@@ -5507,17 +5355,6 @@
 
     .privacy-split__line {
       height: 1px;
-    }
-
-    .offer-strip {
-      grid-template-columns: minmax(0, 1fr);
-      align-items: start;
-    }
-
-    .offer-strip__terms {
-      padding: 1.25rem 0 0;
-      border-top: 1px solid var(--border);
-      border-left: 0;
     }
   }
 

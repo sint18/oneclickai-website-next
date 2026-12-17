@@ -11,13 +11,8 @@ import {
   ShieldCheck,
 } from "lucide-react"
 import Image from "next/image"
-import type { CSSProperties } from "react"
 
 import { CopyAppLink } from "@/components/marketing/copy-app-link"
-import {
-  FoundingCountdown,
-  ReleaseDate,
-} from "@/components/marketing/founding-counter"
 import { HeroWorkspace } from "@/components/marketing/hero-workspace"
 import {
   ActionLink,
@@ -30,24 +25,15 @@ import {
 import { SiteFooter } from "@/components/marketing/site-footer"
 import { SiteHeader } from "@/components/marketing/site-header"
 import {
-  activeLicenseOffer,
-  activeLicenseTier,
   desktopBenefits,
   desktopPlatformsNote,
-  desktopReleaseAt,
-  desktopReleaseLabel,
-  desktopDeliveryLabel,
-  foundingSoldOut,
-  foundingSeatLimit,
-  foundingSeatsTaken,
   desktopSteps,
   faqs,
   getLicenseCtaHref,
   howToBuySteps,
   licenseCtaLabel,
+  licenseOffer,
   licensePurchaseInstructions,
-  licenseOffers,
-  regularPreOrderViaSupport,
   siteConfig,
   tools,
 } from "@/lib/site-content"
@@ -93,8 +79,8 @@ function StructuredData() {
         description: siteConfig.description,
         offers: {
           "@type": "Offer",
-          name: activeLicenseOffer.name,
-          price: String(activeLicenseOffer.priceValue),
+          name: licenseOffer.name,
+          price: String(licenseOffer.priceValue),
           priceCurrency: "MMK",
           availability: "https://schema.org/InStock",
         },
@@ -121,102 +107,6 @@ function StructuredData() {
   )
 }
 
-function SeatMeter() {
-  const seatsLeft = Math.max(foundingSeatLimit - foundingSeatsTaken, 0)
-  const seats = Array.from({ length: foundingSeatLimit }, (_, index) => index < foundingSeatsTaken)
-
-  return (
-    <>
-      <span
-        className="seat-meter"
-        aria-hidden="true"
-        style={{ "--seat-count": foundingSeatLimit } as CSSProperties}
-      >
-        {seats.map((taken, index) => (
-          <i className={taken ? "is-taken" : undefined} key={index} />
-        ))}
-      </span>
-      <span>
-        <strong>{seatsLeft}</strong> / {foundingSeatLimit} နေရာ ကျန်ပါတယ်
-      </span>
-    </>
-  )
-}
-
-function FoundingOffer() {
-  if (foundingSoldOut && regularPreOrderViaSupport) {
-    const href = getLicenseCtaHref()
-    return (
-      <section className="site-shell offer-strip" aria-labelledby="offer-title">
-        <div className="offer-strip__price">
-          <h2 id="offer-title">Founding License Sold Out</h2>
-          <p className="offer-strip__amount">{licenseOffers.regular.price}<span>MMK</span></p>
-          <p className="offer-strip__regular">Regular License Pre-order</p>
-        </div>
-        <ul className="offer-strip__terms">
-          <li>Founding License နေရာ ၂၀ လုံး ပြည့်သွားပါပြီ။</li>
-          <li>Key နဲ့ installer ကို {desktopDeliveryLabel} မှာ account ထဲ ရပါမယ်။</li>
-        </ul>
-        <ActionLink analyticsLocation="home_offer" external={href.startsWith("http")} href={href}>
-          {licenseCtaLabel}
-          <ArrowRight aria-hidden="true" />
-        </ActionLink>
-      </section>
-    )
-  }
-
-  if (activeLicenseTier !== "founding") {
-    return null
-  }
-
-  const href = getLicenseCtaHref()
-
-  return (
-    <section className="site-shell offer-strip" aria-labelledby="offer-title">
-      <div className="offer-strip__price">
-        <h2 id="offer-title">{licenseOffers.founding.name}</h2>
-        <p className="offer-strip__amount">
-          {licenseOffers.founding.price}
-          <span>MMK</span>
-        </p>
-        <p className="offer-strip__regular">
-          ပုံမှန်ဈေး <del>{licenseOffers.regular.price} MMK</del>
-        </p>
-        {desktopReleaseAt ? (
-          <p className="offer-strip__release">
-            Release date{" "}
-            <ReleaseDate
-              fallbackLabel={desktopReleaseLabel}
-              releaseAt={desktopReleaseAt}
-            />
-          </p>
-        ) : null}
-      </div>
-      <ul className="offer-strip__terms">
-        <li className="offer-strip__seats">
-          <SeatMeter />
-        </li>
-        <li>
-          {desktopReleaseAt ? (
-            <FoundingCountdown releaseAt={desktopReleaseAt} />
-          ) : (
-            "Release date မတိုင်ခင်အထိသာ"
-          )}
-        </li>
-        <li>တစ်ခါဝယ်ရုံ၊ major version update အားလုံး ပါဝင်</li>
-      </ul>
-      <ActionLink
-        analyticsLocation="home_offer"
-        external={href.startsWith("http")}
-        href={href}
-      >
-        {licenseCtaLabel}
-        <ArrowRight aria-hidden="true" />
-      </ActionLink>
-    </section>
-  )
-}
-
 export function LandingPage() {
   const licenseHref = getLicenseCtaHref()
 
@@ -240,7 +130,7 @@ export function LandingPage() {
                     external={licenseHref.startsWith("http")}
                     href={licenseHref}
                   >
-                    {licenseCtaLabel} · {activeLicenseOffer.price} MMK
+                    {licenseCtaLabel} · {licenseOffer.price} MMK
                     <ArrowRight aria-hidden="true" />
                   </ActionLink>
                   <ActionLink href="/desktop" variant="secondary">
@@ -256,8 +146,6 @@ export function LandingPage() {
             </div>
           </div>
         </section>
-
-        <FoundingOffer />
 
         <div
           className="site-shell trust-strip"
@@ -426,7 +314,7 @@ export function LandingPage() {
               <div className="how-to-buy-actions__utility">
                 <CopyAppLink variant="text" />
                 <ActionLink href="/pricing" variant="text">
-                  Founding နဲ့ Regular license ကြည့်ရန်
+                  License အသေးစိတ် ကြည့်ရန်
                   <ArrowRight aria-hidden="true" />
                 </ActionLink>
               </div>

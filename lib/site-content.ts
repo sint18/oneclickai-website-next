@@ -29,11 +29,7 @@ export const knowledgeVideoNotice = "Knowledge Video — Desktop App မှာ �
 export const removedToolsNotice =
   "Hook Maker, Football Content Maker, One Click Shorts နဲ့ Dhamma Content ကို website မှာ ရရှိနိုင်တဲ့ tool အဖြစ် မထုတ်တော့ပါ။"
 
-export const licenseTierSchema = z.enum(["founding", "regular"])
-export type LicenseTier = z.infer<typeof licenseTierSchema>
-
 const licenseOfferSchema = z.object({
-  tier: licenseTierSchema,
   name: z.string().min(1),
   price: z.string().min(1),
   priceValue: z.number().int().positive(),
@@ -42,47 +38,12 @@ const licenseOfferSchema = z.object({
 
 export type LicenseOffer = z.infer<typeof licenseOfferSchema>
 
-export const desktopReleaseAt: string | null = "2026-12-12T00:00:00Z"
-export const desktopReleaseLabel = "12 Dec 2026"
-export const desktopDeliveryLabel = "12 Dec 2026 · မနက် ၆:၃၀ (မြန်မာစံတော်ချိန်)"
-
-export const licenseOffers = z
-  .record(licenseTierSchema, licenseOfferSchema)
-  .parse({
-    founding: {
-      tier: "founding",
-      name: "Founding License",
-      price: "250,000",
-      priceValue: 250000,
-      terms: "Founding batch · ပထမဆုံး creator ၂၀ ယောက်",
-    },
-    regular: {
-      tier: "regular",
-      name: "Regular License",
-      price: "300,000",
-      priceValue: 300000,
-      terms: desktopReleaseAt ? `Pre-order · ${desktopDeliveryLabel} မှာ ရရှိပါမယ်` : "တစ်ခါဝယ်ရုံ · စက် ၂ လုံးအထိ",
-    },
-  })
-
-export const activeLicenseTier: LicenseTier = "regular"
-
-export const activeLicenseOffer = licenseOffers[activeLicenseTier]
-
-export const foundingSeatLimit = 20
-
-export const foundingSeatsTaken = 20
-export const foundingSoldOut = foundingSeatsTaken >= foundingSeatLimit
-
-// Route pre-order enquiries to Support until the signed-in payment amount is verified.
-const regularCheckoutVerified = false
-export const regularPreOrderViaSupport =
-  activeLicenseOffer.tier === "regular" && desktopReleaseAt !== null && !regularCheckoutVerified
-
-export const preOrderDeliveryNote =
-  desktopReleaseAt
-    ? ` Pre-order ဝယ်ထားရင် key နဲ့ installer ကို ${desktopDeliveryLabel} မှာ account ထဲ ရပါမယ်။`
-    : ""
+export const licenseOffer = licenseOfferSchema.parse({
+  name: "Desktop License",
+  price: "300,000",
+  priceValue: 300000,
+  terms: "တစ်ခါဝယ်ရုံ · စက် ၂ လုံးအထိ",
+})
 
 export const licenseMachineLimit = 2
 
@@ -94,9 +55,7 @@ export const licenseIncludes = [
   "မကြာမီ: အသံ ၅၀ ခန့် — license ထဲမှာ အခမဲ့ပါဝင်ပါမယ်",
 ]
 
-export const licenseCtaLabel = regularPreOrderViaSupport
-  ? "Messenger မှာ Pre-order မှာရန်"
-  : `${activeLicenseOffer.name} ယူရန်`
+export const licenseCtaLabel = `${licenseOffer.name} ယူရန်`
 
 export const desktopPlatformsNote = `macOS နဲ့ Windows · တစ်ခါဝယ်ရုံ · စက် ${licenseMachineLimit} လုံးအထိ`
 
@@ -361,9 +320,7 @@ export const faqs: FAQItem[] = [
   {
     question: "Desktop App ဝယ်ပြီး ဘယ်လိုစတင်ရမလဲ?",
     answer:
-      regularPreOrderViaSupport
-        ? `Regular License ကို ${licenseOffers.regular.price} MMK နဲ့ Pre-order မှာဖို့ Messenger မှာ “Desktop” လို့ ပို့ပါ။ ငွေမလွှဲခင် Support နဲ့ အတည်ပြုပါ။${preOrderDeliveryNote}`
-        : `app.oneclickai.studio မှာ Gmail နဲ့ account ဖွင့်ပြီး Desktop License ကို KBZPay နဲ့ ဝယ်ပါ။ Support က approve လုပ်ပြီးရင် license key နဲ့ Mac/Windows installer ကို account ထဲမှာ ရပါမယ်။${preOrderDeliveryNote}`,
+      `app.oneclickai.studio မှာ Gmail နဲ့ account ဖွင့်ပြီး Desktop License ကို KBZPay နဲ့ ဝယ်ပါ။ Support က approve လုပ်ပြီးရင် license key နဲ့ Mac/Windows installer ကို account ထဲမှာ ရပါမယ်။`,
   },
   {
     question: "Web app plan နဲ့ ဘာကွာလဲ?",
@@ -657,18 +614,12 @@ export function getExamplesForTool(toolSlug: ToolSlug) {
 }
 
 export function getLicenseCtaHref() {
-  return regularPreOrderViaSupport ? getSupportUrl("messenger") : siteConfig.appUrl
+  return siteConfig.appUrl
 }
 
-export const licensePurchaseInstructions = regularPreOrderViaSupport
-  ? `Regular License ကို ${licenseOffers.regular.price} MMK နဲ့ Pre-order မှာနိုင်ပါပြီ။ ငွေမလွှဲခင် Messenger မှာ “Desktop” လို့ ပို့ပြီး Support ဆီက ငွေပေးချေမှု အချက်အလက်ကို အတည်ပြုပါ။${preOrderDeliveryNote}`
-  : `App မှာ Desktop License ရွေးပြီး KBZPay နဲ့ ငွေလွှဲပါ။ Support က approve လုပ်ပြီးရင် key နဲ့ installer ကို account ထဲမှာ ရပါမယ်။${preOrderDeliveryNote}`
+export const licensePurchaseInstructions = `App မှာ Desktop License ရွေးပြီး KBZPay နဲ့ ငွေလွှဲပါ။ Support က approve လုပ်ပြီးရင် key နဲ့ installer ကို account ထဲမှာ ရပါမယ်။`
 
-export const howToBuySteps = regularPreOrderViaSupport ? [
-  { number: "01", title: "Messenger မှာ “Desktop” လို့ ပို့ပါ", description: "Regular License Pre-order အတွက် One Click AI Support ကို ဆက်သွယ်ပါ။" },
-  { number: "02", title: "ငွေမလွှဲခင် Support နဲ့ အတည်ပြုပါ", description: `${licenseOffers.regular.price} MMK ဈေးနှုန်းနဲ့ ငွေပေးချေရမယ့် အဆင့်တွေကို Support ဆီမှာ အတည်ပြုပါ။` },
-  { number: "03", title: "Launch နေ့မှာ key နဲ့ installer ယူပါ", description: `${desktopDeliveryLabel} မှာ ကိုယ့် account ထဲကနေ key နဲ့ installer ကို ယူနိုင်ပါမယ်။` },
-] as const : [
+export const howToBuySteps = [
   {
     number: "01",
     title: "Link ကို Chrome သို့မဟုတ် Safari မှာ ဖွင့်ပါ",
@@ -689,7 +640,7 @@ export const howToBuySteps = regularPreOrderViaSupport ? [
     number: "04",
     title: "Approve ရရင် Key နဲ့ App ကို ယူပါ",
     description:
-      `Payment screenshot တင်ပြီး Support က approve လုပ်ပေးရင် license key နဲ့ macOS/Windows installer ကို account ထဲမှာ ရပါမယ်။${preOrderDeliveryNote}`,
+      `Payment screenshot တင်ပြီး Support က approve လုပ်ပေးရင် license key နဲ့ macOS/Windows installer ကို account ထဲမှာ ရပါမယ်။`,
   },
 ] as const
 
@@ -923,18 +874,10 @@ export const desktopSystemRequirements: SystemRequirement[] = [
   },
 ]
 
-const licenseClosingCopy: Record<LicenseTier, { title: string; description: string }> = {
-  founding: {
-    title: "Founding batch မှာ နေရာ ၂၀ ပဲ ရှိပါတယ်",
-    description: `Pre-order ဈေး ${licenseOffers.founding.price} MMK က release date မတိုင်ခင်အထိပါ။ Release ပြီးရင် ${licenseOffers.regular.price} MMK ပါ။ app.oneclickai.studio မှာ ဝယ်ပါ။ Key နဲ့ installer ကို release date (${desktopReleaseLabel}) မှာ account ထဲ ရပါမယ်။`,
-  },
-  regular: {
-    title: regularPreOrderViaSupport ? "Regular License ကို Pre-order မှာနိုင်ပါပြီ" : "Movie Recap ကို ကိုယ့်စက်ပေါ်မှာ စထုတ်ပါ",
-    description: regularPreOrderViaSupport ? licensePurchaseInstructions : `${licenseOffers.regular.price} MMK တစ်ခါဝယ်ရုံပါ။ app.oneclickai.studio မှာ ဝယ်ပြီး key နဲ့ installer ကို account ထဲမှာ ယူပါ။`,
-  },
+export const licenseClosingCopy = {
+  title: "Movie Recap ကို ကိုယ့်စက်ပေါ်မှာ စထုတ်ပါ",
+  description: `${licenseOffer.price} MMK တစ်ခါဝယ်ရုံပါ။ app.oneclickai.studio မှာ ဝယ်ပြီး key နဲ့ installer ကို account ထဲမှာ ယူပါ။`,
 }
-
-export const activeLicenseClosingCopy = licenseClosingCopy[activeLicenseTier]
 
 export const desktopRunningDemo = {
   film: "The Last Harbor",
